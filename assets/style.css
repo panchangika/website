@@ -408,12 +408,12 @@ html[lang=te] .citylist h2,html[lang=ta] .citylist h2{font-family:var(--body);fo
 .sb-town{color:#7a6050;font-size:.9em}
 @media (max-width:480px){.sb-res{grid-template-columns:1fr}}
 /* ---- Section tabs under the logo (27 Nov 2026) ---- */
-.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0 10px;margin-bottom:6px;-webkit-overflow-scrolling:touch}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;padding:2px 0 10px;margin-bottom:6px}
 .tabs::-webkit-scrollbar{display:none}
 .tabs a{flex:0 0 auto;white-space:nowrap;text-decoration:none;color:#6B1E2E;font-weight:600;font-size:15px;padding:8px 14px;border:1px solid var(--line,#ead9b8);border-radius:999px;background:#fff}
 .tabs a:hover{border-color:#D9731A;color:#D9731A}
 .tabs a[aria-current="page"]{background:#6B1E2E;border-color:#6B1E2E;color:#FBF5EA}
-@media (max-width:480px){.tabs{margin:0 -20px 4px;padding:2px 20px 10px}.tabs a{font-size:14px;padding:7px 12px}}
+@media (max-width:480px){.tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;width:auto;margin:0 0 4px;padding:2px 16px 10px}.tabs a{font-size:14px;padding:7px 12px}}
 @media print{.tabs{display:none!important}}
 
 /* 4 Dec 2026: English Instagram (@panchangika.in) is closed: hide its links everywhere */
