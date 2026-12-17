@@ -1,3 +1,5 @@
+// 17 Dec 2026 (Bug Slayer 6, SF-A3): Tamil has no LUNAR_MONTH in names.json, so use these names
+const LUNAR_TA = ["சைத்ரம்","வைசாகம்","ஜ்யேஷ்டம்","ஆஷாடம்","ஶ்ராவணம்","பாத்ரபதம்","ஆஸ்வயுஜம்","கார்த்திகம்","மார்கசீர்ஷம்","புஷ்யம்","மாகம்","பால்குனம்"];
 /* Panchangika · Find your star birthday (27 Nov 2026).
    Birth date + time -> birth nakshatra (Moon's sidereal position, Lahiri, from /data/star/sky.json)
    -> the next star birthdays: the day in your birth month (lunar or Tamil solar) on which that
@@ -12,15 +14,15 @@
   const $ = id => document.getElementById(id);
 
   const T = {
-    en: { go: "Find my star birthday", star: "Your birth star", month: "Your birth month", next: "Your next star birthdays",
+    en: { starOf: (n, r) => `Star ${n} of 27 · ${r} rasi`, starOfS: n => `STAR ${n} OF 27`, cal: "Add to my calendar", datesFor: t => `Dates for sunrise in ${t}`, icsT: s => `${s} star birthday`, go: "Find my star birthday", star: "Your birth star", month: "Your birth month", next: "Your next star birthdays",
       row: "The star is running at sunrise on two days in a row. Families follow different rules, so ask your elders which day you keep.",
       twice: "The star comes twice this month. Families follow different rules, so ask your elders which one you keep.",
-      none: "This month the star is not running at any sunrise. The day shown is the one with the star for most of the daytime; ask your elders which day your family keeps.",
+      none: "This month the star is not running at any sunrise. The day shown is the one with the star for most of the daytime. Ask your elders which day your family keeps.",
       change: (a, b, t) => `That day the Moon moved from ${a} into ${b} at ${t}. Pick the one that fits your birth time:`,
-      pickTime: "Please enter your date of birth.", adh: "You were born in an adhika (extra) month; star birthdays are kept in the regular month of the same name.",
+      pickTime: "Please enter your date of birth.", adh: "You were born in an adhika (extra) month. Star birthdays are kept in the regular month of the same name.",
       lunar: "lunar month", solar: "Tamil solar month", share: "Share on WhatsApp", shareText: "I just found my star birthday on Panchangika:", noTown: "Choose a town from the list.",
       left: n => n === 0 ? "today!" : n === 1 ? "tomorrow" : `in ${n} days`, range: "Dates from 1930 to 2049 only." },
-    te: { go: "నా నక్షత్ర పుట్టినరోజు చూపించు", star: "మీ జన్మ నక్షత్రం", month: "మీరు పుట్టిన మాసం", next: "మీ తర్వాతి నక్షత్ర పుట్టినరోజులు",
+    te: { starOf: (n, r) => `27లో ${n}వ నక్షత్రం · ${r} రాశి`, starOfS: n => `27లో ${n}వ నక్షత్రం`, cal: "నా క్యాలెండర్‌లో చేర్చు", datesFor: t => `${t} సూర్యోదయం ప్రకారం తేదీలు`, icsT: s => `${s} నక్షత్ర పుట్టినరోజు`, go: "నా నక్షత్ర పుట్టినరోజు చూపించు", star: "మీ జన్మ నక్షత్రం", month: "మీరు పుట్టిన మాసం", next: "మీ తర్వాతి నక్షత్ర పుట్టినరోజులు",
       row: "వరుసగా రెండు రోజులు సూర్యోదయానికి ఈ నక్షత్రం ఉంది. కుటుంబాల్లో పద్ధతులు వేరు, మీ ఇంట్లో ఏ రోజు చేసుకుంటారో పెద్దలను అడగండి.",
       twice: "ఈ మాసంలో నక్షత్రం రెండుసార్లు వస్తుంది. కుటుంబాల్లో పద్ధతులు వేరు, మీ ఇంట్లో ఏది పాటిస్తారో పెద్దలను అడగండి.",
       none: "ఈ మాసంలో ఏ సూర్యోదయానికీ ఈ నక్షత్రం లేదు. పగటిలో ఎక్కువ సేపు ఈ నక్షత్రం ఉన్న రోజు చూపించాం; మీ ఇంట్లో ఏ రోజు చేసుకుంటారో పెద్దలను అడగండి.",
@@ -28,7 +30,7 @@
       pickTime: "దయచేసి పుట్టిన తేదీ ఇవ్వండి.", adh: "మీరు అధిక మాసంలో పుట్టారు; నక్షత్ర పుట్టినరోజు అదే పేరుగల నిజ మాసంలో చేసుకుంటారు.",
       lunar: "చాంద్రమాన మాసం", solar: "తమిళ సౌర మాసం", share: "WhatsAppలో పంపండి", shareText: "పంచాంగికలో నా నక్షత్ర పుట్టినరోజు తెలుసుకున్నాను:", noTown: "జాబితా నుండి ఊరు ఎంచుకోండి.",
       left: n => n === 0 ? "ఈరోజే!" : n === 1 ? "రేపు" : `${n} రోజుల్లో`, range: "1930 నుండి 2049 వరకు తేదీలు మాత్రమే." },
-    ta: { go: "என் நட்சத்திரப் பிறந்தநாளைக் காட்டு", star: "உங்க ஜென்ம நட்சத்திரம்", month: "நீங்க பிறந்த மாதம்", next: "உங்க அடுத்த நட்சத்திரப் பிறந்தநாட்கள்",
+    ta: { starOf: (n, r) => `27-இல் ${n}-வது நட்சத்திரம் · ${r} ராசி`, starOfS: n => `27-இல் ${n}-வது நட்சத்திரம்`, cal: "என் நாட்காட்டியில் சேர்", datesFor: t => `${t} சூரிய உதயப்படி தேதிகள்`, icsT: s => `${s} நட்சத்திரப் பிறந்தநாள்`, go: "என் நட்சத்திரப் பிறந்தநாளைக் காட்டு", star: "உங்க ஜென்ம நட்சத்திரம்", month: "நீங்க பிறந்த மாதம்", next: "உங்க அடுத்த நட்சத்திரப் பிறந்தநாட்கள்",
       row: "தொடர்ந்து இரண்டு நாள் சூரிய உதயத்தில் இந்த நட்சத்திரம் இருக்கிறது. குடும்பங்களில் வழக்கம் மாறுபடும்; உங்க வீட்டில் எந்த நாள் என்று பெரியவர்களிடம் கேளுங்க.",
       twice: "இந்த மாதம் நட்சத்திரம் இரண்டு முறை வருகிறது. குடும்பங்களில் வழக்கம் மாறுபடும்; உங்க வீட்டில் எதைக் கொண்டாடுவார்கள் என்று பெரியவர்களிடம் கேளுங்க.",
       none: "இந்த மாதம் எந்தச் சூரிய உதயத்திலும் இந்த நட்சத்திரம் இல்லை. பகலில் அதிக நேரம் நட்சத்திரம் இருக்கும் நாளைக் காட்டியிருக்கிறோம்; உங்க வீட்டு வழக்கத்தைப் பெரியவர்களிடம் கேளுங்க.",
@@ -151,36 +153,68 @@
     const [y, m, d] = dv.split("-").map(Number), [hh, mm] = tv.split(":").map(Number);
     return Date.UTC(y, m - 1, d, hh, mm) / 864e5 + 2440587.5 - off / 24;
   }
+  const GLYPHS = ["<path d=\"M-7 -2 C-3 -7 5 -6 9 -2 L16 7 C17 10 14 12 11 10 L4 7 C3 11 -1 15 -5 13 C-9 11 -10 4 -7 -2Z\"/>\n<path d=\"M1 -5 C2 -13 -12 -15 -14 -6 C-15 1 -7 3 -5 -2 C-4 -6 -9 -7 -9 -4\"/>\n<circle cx=\"6\" cy=\"1\" r=\"1.2\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M13 9 L15 12\"/>", "<path d=\"M-16 -12 C-14 -4 -9 -4 -7 -6\"/><path d=\"M16 -12 C14 -4 9 -4 7 -6\"/>\n<path d=\"M-7 -6 C-12 -4 -13 2 -10 6 C-8 10 -7 14 -4 16 L4 16 C7 14 8 10 10 6 C13 2 12 -4 7 -6 C4 -8 -4 -8 -7 -6Z\"/>\n<path d=\"M-12 -2 L-17 0\"/><path d=\"M12 -2 L17 0\"/>\n<circle cx=\"-5\" cy=\"1\" r=\"1.2\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"5\" cy=\"1\" r=\"1.2\" fill=\"currentColor\" stroke=\"none\"/>\n<path d=\"M-3 12 C-1 13 1 13 3 12\"/>", "<circle cx=\"-8\" cy=\"-12\" r=\"3.4\"/><path d=\"M-8 -8 L-8 6 M-8 6 L-12 17 M-8 6 L-4 17 M-8 -5 L-2 -1\"/>\n<path d=\"M-13 -9 L-14 6\"/><circle cx=\"-14\" cy=\"-10\" r=\"2.2\"/>\n<circle cx=\"8\" cy=\"-12\" r=\"3.4\"/><path d=\"M8 -8 L4 17 L13 17 L8 -8 M8 -5 L2 -1\"/>\n<path d=\"M14 -16 L12 8\"/><ellipse cx=\"11.6\" cy=\"11\" rx=\"3\" ry=\"4\"/>", "<ellipse cx=\"0\" cy=\"3\" rx=\"10\" ry=\"7\"/>\n<path d=\"M-8 -2 L-12 -9 M-12 -9 C-17 -10 -18 -16 -14 -17 M-12 -9 C-9 -13 -11 -17 -14 -17\"/>\n<path d=\"M8 -2 L12 -9 M12 -9 C17 -10 18 -16 14 -17 M12 -9 C9 -13 11 -17 14 -17\"/>\n<path d=\"M-9 6 L-16 9 M-9 9 L-14 14 M-6 10 L-9 16 M9 6 L16 9 M9 9 L14 14 M6 10 L9 16\"/>\n<circle cx=\"-3\" cy=\"-1\" r=\"1\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"3\" cy=\"-1\" r=\"1\" fill=\"currentColor\" stroke=\"none\"/>", "<path d=\"M0 -17 L4 -13 L9 -15 L10 -10 L15 -9 L13 -4 L17 0 L13 4 L15 9 L10 10 L9 15 L4 13 L0 17 L-4 13 L-9 15 L-10 10 L-15 9 L-13 4 L-17 0 L-13 -4 L-15 -9 L-10 -10 L-9 -15 L-4 -13Z\"/>\n<path d=\"M-7 -4 C-7 -9 7 -9 7 -4 L7 3 C7 8 3 10 0 10 C-3 10 -7 8 -7 3Z\"/>\n<circle cx=\"-3\" cy=\"-2\" r=\"1.1\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"3\" cy=\"-2\" r=\"1.1\" fill=\"currentColor\" stroke=\"none\"/>\n<path d=\"M-2 3 L0 5 L2 3 M0 5 L0 7\"/>", "<path d=\"M-18 9 C-10 17 10 17 18 9 Z\"/>\n<circle cx=\"0\" cy=\"-12\" r=\"3.4\"/><path d=\"M0 -8 L-6 9 L6 9 Z\"/>\n<path d=\"M-2 -4 L-9 -6\"/><path d=\"M-11 -7 C-12 -10 -10 -13 -10 -13 C-10 -13 -8 -10 -9 -7Z\" fill=\"currentColor\"/>\n<path d=\"M2 -4 L10 -2 M10 -2 L12 -9 M12 -9 L10 -12 M12 -9 L15 -11 M12 -9 L13 -13\"/>", "<path d=\"M0 -15 L0 15 M-6 15 L6 15\"/><circle cx=\"0\" cy=\"-17\" r=\"2\"/>\n<path d=\"M-15 -10 L15 -10\"/>\n<path d=\"M-15 -10 L-19 3 M-15 -10 L-11 3 M-20 3 C-20 8 -10 8 -10 3Z\"/>\n<path d=\"M15 -10 L11 3 M15 -10 L19 3 M10 3 C10 8 20 8 20 3Z\"/>", "<ellipse cx=\"-4\" cy=\"5\" rx=\"7\" ry=\"4.5\"/>\n<path d=\"M3 4 C9 4 12 0 12 -6 C12 -12 7 -14 5 -11 L7 -8 L3 -9\"/>\n<path d=\"M-10 3 L-15 -2 M-15 -2 C-19 -2 -19 -7 -16 -8 M-15 -2 C-13 -5 -14 -8 -16 -8\"/>\n<path d=\"M-10 7 L-15 10 M-6 9 L-9 14 M-2 9 L-2 14 M2 8 L5 13\"/>", "<path d=\"M-6 -18 C10 -10 10 10 -6 18\"/><path d=\"M-6 -18 L-6 18\"/>\n<path d=\"M-16 0 L16 0 M16 0 L11 -4 M16 0 L11 4 M-16 0 L-19 -3 M-16 0 L-19 3\"/>", "<path d=\"M-16 -4 C-18 -12 -10 -16 -6 -10 C-4 -7 -7 -5 -9 -7\"/>\n<path d=\"M-6 -10 C0 -10 6 -6 10 -2 C12 0 14 2 18 0 C16 4 14 6 12 4 C14 8 18 10 16 14 C12 12 9 8 8 6 C4 10 -4 10 -8 6 C-10 4 -13 2 -16 -4Z\"/>\n<path d=\"M-13 1 L-8 3\"/><circle cx=\"-7\" cy=\"-4\" r=\"1.1\" fill=\"currentColor\" stroke=\"none\"/>\n<path d=\"M-2 0 L2 2 M0 4 L4 5\"/>", "<path d=\"M-7 -8 L7 -8 M-5 -8 L-5 -5 C-15 -2 -15 14 -6 16 L6 16 C15 14 15 -2 5 -5 L5 -8\"/>\n<path d=\"M0 -9 C-1 -14 -5 -16 -8 -15 C-6 -12 -3 -10 0 -9 C1 -14 5 -16 8 -15 C6 -12 3 -10 0 -9 C0 -13 0 -16 0 -18\"/>\n<path d=\"M-11 3 L11 3 M-10 8 L10 8\"/>", "<path d=\"M-16 -6 C-10 -13 2 -13 8 -6 L13 -10 L13 -2 L8 -6 C2 1 -10 1 -16 -6Z\"/>\n<circle cx=\"-11\" cy=\"-7\" r=\"1\" fill=\"currentColor\" stroke=\"none\"/>\n<path d=\"M16 6 C10 13 -2 13 -8 6 L-13 10 L-13 2 L-8 6 C-2 -1 10 -1 16 6Z\"/>\n<circle cx=\"11\" cy=\"7\" r=\"1\" fill=\"currentColor\" stroke=\"none\"/>"];
+  // "Your next star birthdays" panel, as designed on 9 Dec (also used for the example on the page)
+  function panel(o) {
+    const { star, mon, solar, adh, c, list, choice, kicker } = o;
+    const now = Date.now() / 864e5 + 2440587.5, today = Math.floor((now + IST - 2440587.5));
+    const mname = solar ? N.TAMIL_MONTH[lang === "te" ? "en" : lang][mon] : (N.LUNAR_MONTH[lang] || LUNAR_TA)[mon];
+    const sname = N.NAKSHATRA[lang][star], rasi = Math.floor((star + 0.5) * 40 / 3 / 30), rname = N.RASI[lang][rasi];
+    const tname = lang === "en" ? c.en : (c[lang] || c.en);
+    // wheel: 12 rasi pictures, 27 star dots, the birth star lit with the Moon beside it
+    const P = (deg, r) => { const a = (deg - 90) * D2R; return [150 + r * Math.cos(a), 150 + r * Math.sin(a)]; }, f = v => v.toFixed(1);
+    let w = `<circle cx="150" cy="150" r="146" fill="#6B1E2E"/><circle cx="150" cy="150" r="142" fill="none" stroke="#E8B84A" stroke-width="2"/><circle cx="150" cy="150" r="112" fill="none" stroke="#E8B84A" stroke-width="1.2"/>`;
+    for (let i = 0; i < 12; i++) { const [x1, y1] = P(i * 30, 112), [x2, y2] = P(i * 30, 142); w += `<path d="M${f(x1)} ${f(y1)} L${f(x2)} ${f(y2)}" stroke="#E8B84A" stroke-width="0.8" opacity="0.7"/>`; }
+    for (let i = 0; i < 12; i++) { const [x, y] = P(i * 30 + 15, 127), on = i === rasi;
+      w += `<g transform="translate(${f(x)} ${f(y)}) scale(0.5)" fill="none" stroke="${on ? "#FFD27A" : "#E8B84A"}" stroke-width="${on ? 2.8 : 2.2}" stroke-linecap="round" stroke-linejoin="round" color="#E8B84A" opacity="${on ? 1 : 0.8}">${GLYPHS[i]}</g>`; }
+    const [a1x, a1y] = P(rasi * 30 + 0.6, 115), [a2x, a2y] = P(rasi * 30 + 29.4, 115);
+    w += `<path d="M${f(a1x)} ${f(a1y)} A115 115 0 0 1 ${f(a2x)} ${f(a2y)}" fill="none" stroke="#F2A541" stroke-width="3" stroke-linecap="round"/>`;
+    for (let k = 0; k < 27; k++) { const deg = (k + 0.5) * 40 / 3, [x, y] = P(deg, 100);
+      if (k === star) { const [mx, my] = P(deg, 78); w += `<circle cx="${f(x)}" cy="${f(y)}" r="11" fill="#F2A541" opacity="0.25" class="tsPulse"/><circle class="tsTw" cx="${f(x)}" cy="${f(y)}" r="5" fill="#FFD27A"/><circle cx="${f(mx)}" cy="${f(my)}" r="9" fill="#FFFDF5" stroke="#E8B84A" stroke-width="1"/>`; }
+      else w += `<circle cx="${f(x)}" cy="${f(y)}" r="2" fill="#FBF5EA" opacity="0.7"/>`; }
+    const big = lang === "en";
+    w += `<text x="150" y="146" text-anchor="middle" font-family="${big ? "Marcellus, serif" : "'Noto Sans Telugu','Noto Sans Tamil',sans-serif"}" font-size="${big ? 30 : 22}" font-weight="${big ? 400 : 700}" fill="#F2A541">${esc(sname)}</text>`
+      + `<text x="150" y="170" text-anchor="middle" font-family="Inter, 'Noto Sans Telugu','Noto Sans Tamil', sans-serif" font-size="12" font-weight="600" fill="#EAD9C2" letter-spacing="${big ? 1.5 : 0}">${esc(T.starOfS(star + 1))}</text>`;
+    let h = `<section class="sbr">${kicker ? `<p class="sbr-k">${esc(kicker)}</p>` : ""}${choice || ""}<div class="sbr-g">`
+      + `<div class="sbr-w"><svg viewBox="0 0 300 300" role="img" aria-label="${esc(sname)}">${w}</svg></div><div class="sbr-r">`
+      + `<div class="sbr-cards"><div><span>${esc(T.star)}</span><b>${esc(sname)}</b><span>${esc(T.starOf(star + 1, rname))}</span></div>`
+      + `<div><span>${esc(T.month)}</span><b>${esc(mname)}</b><span>${esc((solar ? T.solar : T.lunar).replace(/^./, ch => ch.toUpperCase()))}</span></div></div>`;
+    if (adh) h += `<p class="sbr-adh">${esc(T.adh)}</p>`;
+    h += `<h2>${esc(T.next)}</h2><ol class="sbr-l">`;
+    let first = "", n0 = 0, ics = "";
+    list.forEach(r => {
+      const note = r.none ? T.none : r.twice ? T.twice : r.row ? T.row : "";
+      r.days.forEach(D => {
+        const n = Math.round(Date.UTC(D.y, D.m0, D.d) / 864e5 - today);
+        if (n < 0 || n0 >= 3) return;
+        const txt = fmtDate(D.y, D.m0, D.d); if (!first) first = txt;
+        const mo = N.GREG_MONTH[lang][D.m0], mon3 = lang === "en" ? mo.slice(0, 3).toUpperCase() : mo;
+        h += `<li${n0 === 0 ? ' class="on"' : ""}><span class="t"><b>${D.d}</b><span>${esc(mon3)}</span></span><span class="x"><b>${esc(txt)}</b><span class="n">${esc(T.left(n))}</span>${note ? `<span class="nt">${esc(note)}</span>` : ""}</span></li>`;
+        const ymd = `${D.y}${String(D.m0 + 1).padStart(2, "0")}${String(D.d).padStart(2, "0")}`;
+        ics += `BEGIN:VEVENT\r\nUID:${ymd}-${star}@panchangika.in\r\nDTSTAMP:${ymd}T000000Z\r\nDTSTART;VALUE=DATE:${ymd}\r\nSUMMARY:${T.icsT(sname)}\r\nEND:VEVENT\r\n`;
+        n0++;
+      });
+    });
+    const msg = `${T.shareText} ${sname} – ${first} ${location.href.split("#")[0]}`;
+    const cal = "data:text/calendar;charset=utf-8," + encodeURIComponent(`BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Panchangika//Star birthday//EN\r\n${ics}END:VCALENDAR\r\n`);
+    h += `</ol><div class="sbr-act"><a class="wa" href="https://wa.me/?text=${encodeURIComponent(msg)}" rel="noopener" data-goatcounter-click="star-share-${lang}">${esc(T.share)}</a>`
+      + `<a class="ca" href="${cal}" download="star-birthday.ics">${esc(T.cal)}</a><span>${esc(T.datesFor(tname))}</span></div></div></div></section>`;
+    return h;
+  }
   function show(star, mon, solar, adh, choice) {
     const c = town(); if (!c) { out.innerHTML = `<p class="sb-warn">${esc(T.noTown)}</p>`; return; }
     const now = Date.now() / 864e5 + 2440587.5;
-    const list = nextBirthdays(star, solar, mon, c, now, 3);
-    const mname = solar ? N.TAMIL_MONTH[lang === "te" ? "en" : lang][mon] : N.LUNAR_MONTH[lang][mon];
-    const today = Math.floor((now + IST - 2440587.5));
-    let h = choice || "";
-    h += `<div class="sb-res"><div class="sb-star"><span>${esc(T.star)}</span><b>${esc(N.NAKSHATRA[lang][star])}</b><small>${star + 1} / 27</small></div>`;
-    h += `<div class="sb-star"><span>${esc(T.month)}</span><b>${esc(mname)}</b><small>${esc(solar ? T.solar : T.lunar)}</small></div></div>`;
-    if (adh) h += `<p class="sb-note">${esc(T.adh)}</p>`;
-    h += `<h2>${esc(T.next)}</h2><ol class="sb-list">`;
-    let first = "";
-    list.forEach(r => {
-      r.days.forEach(D => {
-        const n = Math.round(Date.UTC(D.y, D.m0, D.d) / 864e5 - today);
-        const txt = fmtDate(D.y, D.m0, D.d); if (!first && n >= 0) first = txt;
-        h += `<li><b>${esc(txt)}</b><span>${esc(n >= 0 ? T.left(n) : "")}</span></li>`;
-      });
-      if (r.twice) h += `<li class="sb-note">${esc(T.twice)}</li>`;
-      if (r.row) h += `<li class="sb-note">${esc(T.row)}</li>`;
-      if (r.none) h += `<li class="sb-note">${esc(T.none)}</li>`;
-    });
-    h += `</ol><p class="sb-town">${esc(lang === "en" ? `Times for ${c.en}` : lang === "te" ? `${c.te} సూర్యోదయం ప్రకారం` : `${c.ta} சூரிய உதயப்படி`)}</p>`;
-    const msg = `${T.shareText} ${N.NAKSHATRA[lang][star]} – ${first} ${location.href}`;
-    h += `<p><a class="cal-share" href="https://wa.me/?text=${encodeURIComponent(msg)}" rel="noopener" data-goatcounter-click="star-share-${lang}">${esc(T.share)}</a></p>`;
-    out.innerHTML = h;
+    out.innerHTML = panel({ star, mon, solar, adh, c, list: nextBirthdays(star, solar, mon, c, now, 3), choice });
     out.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  function example(star, mon, solar, adh, slug, kicker) {
+    const c = CITIES.find(x => x.slug === slug); if (!c) return "";
+    const now = Date.now() / 864e5 + 2440587.5;
+    return panel({ star, mon, solar, adh, c, list: nextBirthdays(star, solar, mon, c, now, 3), kicker });
   }
   function run() {
     const solar = $("sb-cal").value === "solar";
+    if (!$("sb-mode-known").checked && $("sb-tz").value === "") { $("sb-tz").focus(); return; }   // unknown place: time zone not chosen yet
     if ($("sb-mode-known").checked) {
       show(+$("sb-kstar").value, +$("sb-kmon").value, solar, false, "");
       return;
@@ -208,10 +242,18 @@
     .then(([s, n, c]) => {
       SKY = s; SKY.nakT = unpack(s.nak.d); SKY.sunT = unpack(s.sun.d); SKY.nmT = unpack(s.nm.d); N = n;
       CITIES = c.map(([slug, en, te, ta, lat, lon]) => ({ slug, en, te, ta, lat, lon }));
+      // 12 US cities (same as the USA pages), so US families get dates for their own sunrise
+      [["new-york", "New York", "న్యూయార్క్", "நியூயார்க்", 40.7128, -74.006], ["new-jersey", "New Jersey (Edison)", "న్యూజెర్సీ (ఎడిసన్)", "நியூ ஜெர்சி (எடிசன்)", 40.5187, -74.4121],
+       ["washington-dc", "Washington DC", "వాషింగ్టన్ డీసీ", "வாஷிங்டன் டிசி", 38.9072, -77.0369], ["atlanta", "Atlanta", "అట్లాంటా", "அட்லாண்டா", 33.749, -84.388],
+       ["charlotte", "Charlotte", "షార్లెట్", "சார்லட்", 35.2271, -80.8431], ["chicago", "Chicago", "చికాగో", "சிகாகோ", 41.8781, -87.6298],
+       ["dallas", "Dallas", "డల్లాస్", "டல்லாஸ்", 32.7767, -96.797], ["houston", "Houston", "హ్యూస్టన్", "ஹூஸ்டன்", 29.7604, -95.3698],
+       ["phoenix", "Phoenix", "ఫీనిక్స్", "ஃபீனிக்ஸ்", 33.4484, -112.074], ["bay-area", "San Francisco Bay Area (San Jose)", "బే ఏరియా (శాన్ హోసే)", "பே ஏரியா (சான் ஹோசே)", 37.3382, -121.8863],
+       ["los-angeles", "Los Angeles", "లాస్ ఏంజిలెస్", "லாஸ் ஏஞ்சலஸ்", 34.0522, -118.2437], ["seattle", "Seattle", "సియాటిల్", "சியாட்டில்", 47.6062, -122.3321]]
+        .forEach(([slug, en, te, ta, lat, lon]) => CITIES.push({ slug, en, te, ta, lat, lon, us: true }));
       $("sb-towns").innerHTML = CITIES.map(x => `<option value="${esc(x[lang] || x.en)}">`).join("");
       const ks = $("sb-kstar"); ks.innerHTML = N.NAKSHATRA[lang].map((x, i) => `<option value="${i}">${esc(x)}</option>`).join("");
       const fillMon = () => { const solar = $("sb-cal").value === "solar";
-        $("sb-kmon").innerHTML = (solar ? N.TAMIL_MONTH[lang === "te" ? "en" : lang] : N.LUNAR_MONTH[lang]).map((x, i) => `<option value="${i}">${esc(x)}</option>`).join(""); };
+        $("sb-kmon").innerHTML = (solar ? N.TAMIL_MONTH[lang === "te" ? "en" : lang] : (N.LUNAR_MONTH[lang] || LUNAR_TA)).map((x, i) => `<option value="${i}">${esc(x)}</option>`).join(""); };
       fillMon(); $("sb-cal").onchange = () => { fillMon(); if (out.innerHTML) run(); };
       const known = () => { const k = $("sb-mode-known").checked; $("sb-birth").hidden = k; $("sb-known").hidden = !k; };
       $("sb-mode-known").onchange = known; $("sb-mode-birth").onchange = known; known();
@@ -219,6 +261,6 @@
       $("sb-date").onchange = () => { app.dataset.pick = -1; };
       $("sb-go").disabled = false;
       $("sb-form").onsubmit = e => { e.preventDefault(); run(); };
-      window.__sb = { nakAt, signAt, nextBirthdays, dayInfo, CITIES: () => CITIES, SKY: () => SKY };   // for tests
+      window.__sb = { nakAt, signAt, nextBirthdays, dayInfo, example, CITIES: () => CITIES, SKY: () => SKY };   // for tests
     });
 })();
