@@ -130,3 +130,14 @@ body.v2::before{display:none!important}
 /* Bug Slayer 13 Dec */
 .v2p .v2-page h2.fy-m{color:#FFF6E6}
 .v2-foot{padding-left:max(clamp(16px,4vw,48px),calc((100% - 1200px) / 2 + clamp(16px,4vw,48px)))!important;padding-right:max(clamp(16px,4vw,48px),calc((100% - 1200px) / 2 + clamp(16px,4vw,48px)))!important}
+
+/* 17 Dec 2026: top menu tabs lift into 3D buttons on hover, as in the 9 Dec design (.nb). Laptop/desktop only
+   (devices with a mouse); phones keep their pills. The menu row must not clip the lifted button and its shadow. */
+@media (hover:hover) and (min-width:761px){
+  .v2-nav{overflow:visible}
+  .v2-nav a{border-radius:12px;transition:transform .15s ease,box-shadow .15s ease,background .15s ease,color .15s ease}
+  .v2-nav a:hover,.v2-nav a:focus-visible{color:#6B1E2E;background:linear-gradient(#FFFDF8,#F7EBD6);transform:translateY(-3px);
+    box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 4px 0 #CDB48C,0 12px 18px -8px rgba(107,30,46,.45);outline:none}
+  .v2-nav a:active{transform:translateY(1px);box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 1px 0 #CDB48C,0 3px 6px -4px rgba(107,30,46,.4)}
+}
+@media (prefers-reduced-motion:reduce){.v2-nav a{transition:none}.v2-nav a:hover{transform:none}}
