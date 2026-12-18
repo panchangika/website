@@ -75,7 +75,7 @@
       angas: "आज का पंचांग", hour: "आपका दिन, घंटे-दर-घंटे", dlSub: c => `सूर्योदय से सूर्यास्त तक · ${c}`, timesFor: c => `${c} के समय`, sunRow: "सूर्य", tagGood: "शुभ", tagAvoid: "अशुभ", clearShort: "कोई अशुभ समय नहीं", ytTitle: "हर दिन YouTube पर देखें", ytLead: "आज का पंचांग, त्योहार विशेष और छोटे वीडियो · निःशुल्क", dailyOn: "दैनिक कार्ड – हर सुबह:", seeAll: "सभी समय, उनके अर्थ के साथ", evTitle: "शुभ कार्य के लिए मुहूर्त", evSub: "गृह प्रवेश, विवाह, वाहन · जल्द आ रहा है", samv: s => s, masa: m => `${m} मास`, clear: "अभी कोई अशुभ समय नहीं।", nextAvoid: "अगला अशुभ समय", set: "सूर्यास्त हो चुका है।", tomorrowRise: "कल सूर्योदय",
       before: "अभी सूर्योदय नहीं हुआ।", city: { hyderabad: "हैदराबाद", chennai: "चेन्नई", delhi: "दिल्ली" },
       changeCity: "शहर बदलें",
-      myTown: "आपका शहर:", calLink: "निःशुल्क 2027 कैलेंडर (PDF)", sbLink: "",
+      myTown: "आपका शहर:", calLink: "निःशुल्क 2027 कैलेंडर (PDF)", sbLink: "★ अपना नक्षत्र जन्मदिन जानें",
       noData: "आज का पंचांग जल्द ही वापस आएगा।", noPeriod: "इस समय कोई विशेष काल नहीं",
     },
   };
@@ -348,22 +348,22 @@
   // ---- New homepage (Dec 2026): hero "Now" box, sky medallion, day chart, best time ----
   Object.assign(UI.en, { chFor: r => `for ${r} rasi today`, heroTitle: c => `Today's panchangam for ${c}`, seeTimes: "See all times today", daySun: "Your day, sunrise to sunset",
     best: "Best time today", nextAvoid2: (k, w) => `Next: ${k} ${w}, avoid starting new work`, nowAt: m => `Now ${m}`, skyLine: (s, m) => `Today's sky: Sun in ${s}, Moon in ${m}`,
-    calSub: "Telugu, Tamil, English · print at home", sbTitle: "Find your star birthday", sbSub: "Your nakshatra birthday in 2027",
+    calSub: "Telugu, Tamil, Hindi, English · print at home", sbTitle: "Find your star birthday", sbSub: "Your nakshatra birthday in 2027",
     cardTitle: "Get today's card every morning", cardSub: "Free, on the app you already use", nUsa: "USA", nBaby: "Baby names", nDates: "Ekadashi & Eclipses",
     nav: { today: "Today", city: "Find your city", festivals: "Festivals", calendar: "Calendar 2027", star: "Star birthday", stotrams: "Stotrams", usa: "USA", baby: "Baby names", dates: "Ekadashi & Eclipses", guide: "Panchangam Guide" } });
   Object.assign(UI.te, { chFor: r => `ఈ రోజు ${r} రాశి వారికి`, heroTitle: c => `${c} – నేటి పంచాంగం`, seeTimes: "నేటి అన్ని సమయాలు", daySun: "మీ రోజు, సూర్యోదయం నుండి సూర్యాస్తమయం వరకు",
     best: "నేటి శుభ సమయం", nextAvoid2: (k, w) => `తదుపరి: ${k} ${w}, కొత్త పనులు మొదలుపెట్టకండి`, nowAt: m => `ఇప్పుడు ${m}`, skyLine: (s, m) => `నేటి ఆకాశం: సూర్యుడు ${s} రాశిలో, చంద్రుడు ${m} రాశిలో`,
-    calSub: "తెలుగు, తమిళం, ఇంగ్లీష్ · ఇంట్లో ప్రింట్ చేసుకోండి", sbTitle: "మీ నక్షత్ర పుట్టినరోజు", sbSub: "2027 లో మీ నక్షత్రం వచ్చే రోజు",
+    calSub: "తెలుగు, తమిళం, హిందీ, ఇంగ్లీష్ · ఇంట్లో ప్రింట్ చేసుకోండి", sbTitle: "మీ నక్షత్ర పుట్టినరోజు", sbSub: "2027 లో మీ నక్షత్రం వచ్చే రోజు",
     cardTitle: "ప్రతి ఉదయం నేటి కార్డు పొందండి", cardSub: "ఉచితంగా, మీరు వాడే యాప్‌లోనే", nUsa: "USA", nBaby: "పిల్లల పేర్లు", nDates: "ఏకాదశి & గ్రహణాలు",
     nav: { today: "నేడు", city: "మీ ఊరు", festivals: "పండుగలు", calendar: "2027 క్యాలెండర్", star: "నక్షత్ర పుట్టినరోజు", stotrams: "స్తోత్రాలు", usa: "USA", baby: "పిల్లల పేర్లు", dates: "ఏకాదశి & గ్రహణాలు", guide: "పంచాంగ గైడ్" } });
   Object.assign(UI.ta, { chFor: r => `இன்று ${r} ராசிக்காரர்களுக்கு`, heroTitle: c => `${c} – இன்றைய பஞ்சாங்கம்`, seeTimes: "இன்றைய எல்லா நேரங்களும்", daySun: "உங்கள் நாள், சூரிய உதயம் முதல் அஸ்தமனம் வரை",
     best: "இன்றைய நல்ல நேரம்", nextAvoid2: (k, w) => `அடுத்து: ${k} ${w}, புதிய வேலை தொடங்க வேண்டாம்`, nowAt: m => `இப்போது ${m}`, skyLine: (s, m) => `இன்றைய வானம்: சூரியன் ${s} ராசியில், சந்திரன் ${m} ராசியில்`,
-    calSub: "தமிழ், தெலுங்கு, ஆங்கிலம் · வீட்டிலேயே பிரிண்ட் செய்யலாம்", sbTitle: "உங்கள் நட்சத்திரப் பிறந்தநாள்", sbSub: "2027-இல் உங்கள் நட்சத்திர நாள்",
+    calSub: "தமிழ், தெலுங்கு, இந்தி, ஆங்கிலம் · வீட்டிலேயே பிரிண்ட் செய்யலாம்", sbTitle: "உங்கள் நட்சத்திரப் பிறந்தநாள்", sbSub: "2027-இல் உங்கள் நட்சத்திர நாள்",
     cardTitle: "ஒவ்வொரு காலையும் இன்றைய கார்டு", cardSub: "இலவசம், நீங்கள் பயன்படுத்தும் ஆப்பிலேயே", nUsa: "USA", nBaby: "குழந்தைப் பெயர்கள்", nDates: "ஏகாதசி & கிரகணங்கள்",
     nav: { today: "இன்று", city: "உங்கள் ஊர்", festivals: "பண்டிகைகள்", calendar: "2027 காலண்டர்", star: "நட்சத்திரப் பிறந்தநாள்", stotrams: "ஸ்தோத்திரங்கள்", usa: "USA", baby: "குழந்தைப் பெயர்கள்", dates: "ஏகாதசி & கிரகணங்கள்", guide: "பஞ்சாங்க வழிகாட்டி" } });
   Object.assign(UI.hi, { chFor: r => `आज ${r} राशि वालों के लिए`, heroTitle: c => `${c} – आज का पंचांग`, seeTimes: "आज के सभी समय", daySun: "आपका दिन, सूर्योदय से सूर्यास्त तक",
     best: "आज का शुभ समय", nextAvoid2: (k, w) => `अगला: ${k} ${w}, नया काम शुरू न करें`, nowAt: m => `अभी ${m}`, skyLine: (s, m) => `आज का आकाश: सूर्य ${s} राशि में, चंद्रमा ${m} राशि में`,
-    calSub: "तेलुगु, तमिल, अंग्रेज़ी · घर पर प्रिंट करें", sbTitle: "अपना नक्षत्र जन्मदिन जानें", sbSub: "2027 में आपके नक्षत्र का दिन",
+    calSub: "हिंदी, तेलुगु, तमिल, अंग्रेज़ी · घर पर प्रिंट करें", sbTitle: "अपना नक्षत्र जन्मदिन जानें", sbSub: "2027 में आपके नक्षत्र का दिन",
     cardTitle: "हर सुबह आज का कार्ड पाएं", cardSub: "मुफ़्त, उसी ऐप पर जो आप चलाते हैं", nUsa: "USA", nBaby: "बच्चों के नाम", nDates: "एकादशी और ग्रहण",
     nav: { today: "आज", city: "अपना शहर", festivals: "त्योहार", calendar: "कैलेंडर 2027", star: "नक्षत्र जन्मदिन", stotrams: "स्तोत्र", usa: "USA", baby: "बच्चों के नाम", dates: "एकादशी और ग्रहण", guide: "पंचांग गाइड" } });
 
@@ -383,6 +383,10 @@
   const BASEW = {};
   ["en", "te", "ta", "hi"].forEach(l => { BASEW[l] = {}; Object.keys(DAYW[l]).forEach(k => BASEW[l][k] = UI[l][k]); });
   let pickIso = null, pickRange = null;   // null = today
+  {   // a link like /?d=2027-01-03 (from a festival page) opens that day's panchangam
+    const q = new URLSearchParams(location.search).get("d");
+    if (q && /^\d{4}-\d{2}-\d{2}$/.test(q)) pickIso = q;
+  }
   function dayWords(isToday) { Object.assign(UI[lang], isToday ? BASEW[lang] : DAYW[lang]); }
   const addDays = (iso, n) => { const d = new Date(iso + "T00:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
   function pickerShow(target, today, lo, hi) {
@@ -410,9 +414,9 @@
   // per-language addresses for the top menu (a section without its own language page uses the English one)
   const NAVP = {
     today: { en: "/", te: "/te/", ta: "/ta/", hi: "/hi/" }, city: { en: "/city/", te: "/te/city/", ta: "/ta/city/", hi: "/hi/city/" },
-    festivals: { en: "/festivals/", te: "/te/festivals/", ta: "/ta/festivals/" }, calendar: { en: "/calendar/", te: "/te/calendar/", ta: "/ta/calendar/" },
-    star: { en: "/star-birthday/", te: "/te/star-birthday/", ta: "/ta/star-birthday/" }, stotrams: { en: "/stotrams/", te: "/te/stotrams/", ta: "/ta/stotrams/" },
-    usa: { en: "/usa/", te: "/te/usa/", ta: "/ta/usa/", hi: "/hi/usa/" }, baby: { en: "/baby-names/", te: "/te/baby-names/", hi: "/hi/baby-names/" },
+    festivals: { en: "/festivals/", te: "/te/festivals/", ta: "/ta/festivals/", hi: "/hi/festivals/" }, calendar: { en: "/calendar/", te: "/te/calendar/", ta: "/ta/calendar/", hi: "/hi/calendar/" },
+    star: { en: "/star-birthday/", te: "/te/star-birthday/", ta: "/ta/star-birthday/", hi: "/hi/star-birthday/" }, stotrams: { en: "/stotrams/", te: "/te/stotrams/", ta: "/ta/stotrams/" },
+    usa: { en: "/usa/", te: "/te/usa/", ta: "/ta/usa/", hi: "/hi/usa/" }, baby: { en: "/baby-names/", te: "/te/baby-names/", ta: "/ta/baby-names/", hi: "/hi/baby-names/" },
     dates: { en: "/dates/", te: "/te/dates/", ta: "/ta/dates/", hi: "/hi/dates/" }, guide: { en: "/meanings/" },
   };
   function navV2() {
@@ -569,8 +573,8 @@
     if ($("cta-st")) $("cta-st").href = LINKS[lang][3];
     if ($("nav-st")) $("nav-st").href = LINKS[lang][3];
     if ($("city-change")) $("city-change").href = { en: "/city/", te: "/te/city/", ta: "/ta/city/", hi: "/hi/city/" }[lang];
-    if ($("cal-link")) $("cal-link").href = { en: "/calendar/", te: "/te/calendar/", ta: "/ta/calendar/", hi: "/calendar/" }[lang];
-    if ($("sb-link")) { $("sb-link").href = { en: "/star-birthday/", te: "/te/star-birthday/", ta: "/ta/star-birthday/" }[lang] || "/star-birthday/"; $("sb-link").hidden = lang === "hi"; }
+    if ($("cal-link")) $("cal-link").href = { en: "/calendar/", te: "/te/calendar/", ta: "/ta/calendar/", hi: "/hi/calendar/" }[lang];
+    if ($("sb-link")) { $("sb-link").href = { en: "/star-birthday/", te: "/te/star-birthday/", ta: "/ta/star-birthday/", hi: "/hi/star-birthday/" }[lang] || "/star-birthday/"; $("sb-link").hidden = false; }
     if ($("v2-nav")) navV2();
     showMyTown();
     const mine = ++seq;
@@ -585,6 +589,7 @@
         lo = G.from > iso ? iso : G.from; hi = G.to;
       } else { days = await json(`/data/${cityOf(lang)}.json`); lo = days[0].d; hi = days[days.length - 1].d; }
       if (mine !== seq) return; // a newer render (language switch) has started
+      if (target < lo || target > hi) { pickIso = null; return render(); }   // a ?d= day we have no data for: show today
       dayWords(isToday);
       document.querySelectorAll("[data-t=seeTimes]").forEach(el => el.textContent = UI[lang].seeTimes);
       pickerShow(target, iso, lo, hi);

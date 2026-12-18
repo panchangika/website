@@ -1,4 +1,6 @@
-// 17 Dec 2026 (Bug Slayer 6, SF-A3): Tamil has no LUNAR_MONTH in names.json, so use these names
+// 17 Dec 2026 (Bug Slayer 6, SF-A3): used if names.json has no Tamil LUNAR_MONTH (the engine adds it from 17 Dec 2026)
+// 17 Dec 2026: Hindi names of the Tamil solar months (names.json has Tamil and English only)
+const TAMIL_HI = ["चित्तिरै", "वैकासी", "आनि", "आडि", "आवणि", "पुरट्टासि", "ऐप्पसि", "कार्तिगै", "मार्गळि", "तै", "मासि", "पंगुनि"];
 const LUNAR_TA = ["சைத்ரம்","வைசாகம்","ஜ்யேஷ்டம்","ஆஷாடம்","ஶ்ராவணம்","பாத்ரபதம்","ஆஸ்வயுஜம்","கார்த்திகம்","மார்கசீர்ஷம்","புஷ்யம்","மாகம்","பால்குனம்"];
 /* Panchangika · Find your star birthday (27 Nov 2026).
    Birth date + time -> birth nakshatra (Moon's sidereal position, Lahiri, from /data/star/sky.json)
@@ -20,7 +22,7 @@ const LUNAR_TA = ["சைத்ரம்","வைசாகம்","ஜ்யே�
       none: "This month the star is not running at any sunrise. The day shown is the one with the star for most of the daytime. Ask your elders which day your family keeps.",
       change: (a, b, t) => `That day the Moon moved from ${a} into ${b} at ${t}. Pick the one that fits your birth time:`,
       pickTime: "Please enter your date of birth.", adh: "You were born in an adhika (extra) month. Star birthdays are kept in the regular month of the same name.",
-      lunar: "lunar month", solar: "Tamil solar month", share: "Share on WhatsApp", shareText: "I just found my star birthday on Panchangika:", noTown: "Choose a town from the list.",
+      lunar: "lunar month (amanta)", purni: "lunar month (purnimanta)", solar: "Tamil solar month", share: "Share on WhatsApp", shareText: "I just found my star birthday on Panchangika:", noTown: "Choose a town from the list.",
       left: n => n === 0 ? "today!" : n === 1 ? "tomorrow" : `in ${n} days`, range: "Dates from 1930 to 2049 only." },
     te: { starOf: (n, r) => `27లో ${n}వ నక్షత్రం · ${r} రాశి`, starOfS: n => `27లో ${n}వ నక్షత్రం`, cal: "నా క్యాలెండర్‌లో చేర్చు", datesFor: t => `${t} సూర్యోదయం ప్రకారం తేదీలు`, icsT: s => `${s} నక్షత్ర పుట్టినరోజు`, go: "నా నక్షత్ర పుట్టినరోజు చూపించు", star: "మీ జన్మ నక్షత్రం", month: "మీరు పుట్టిన మాసం", next: "మీ తర్వాతి నక్షత్ర పుట్టినరోజులు",
       row: "వరుసగా రెండు రోజులు సూర్యోదయానికి ఈ నక్షత్రం ఉంది. కుటుంబాల్లో పద్ధతులు వేరు, మీ ఇంట్లో ఏ రోజు చేసుకుంటారో పెద్దలను అడగండి.",
@@ -28,7 +30,7 @@ const LUNAR_TA = ["சைத்ரம்","வைசாகம்","ஜ்யே�
       none: "ఈ మాసంలో ఏ సూర్యోదయానికీ ఈ నక్షత్రం లేదు. పగటిలో ఎక్కువ సేపు ఈ నక్షత్రం ఉన్న రోజు చూపించాం; మీ ఇంట్లో ఏ రోజు చేసుకుంటారో పెద్దలను అడగండి.",
       change: (a, b, t) => `ఆ రోజు ${t}కి చంద్రుడు ${a} నుండి ${b}లోకి మారాడు. మీ పుట్టిన సమయానికి సరిపోయేది ఎంచుకోండి:`,
       pickTime: "దయచేసి పుట్టిన తేదీ ఇవ్వండి.", adh: "మీరు అధిక మాసంలో పుట్టారు; నక్షత్ర పుట్టినరోజు అదే పేరుగల నిజ మాసంలో చేసుకుంటారు.",
-      lunar: "చాంద్రమాన మాసం", solar: "తమిళ సౌర మాసం", share: "WhatsAppలో పంపండి", shareText: "పంచాంగికలో నా నక్షత్ర పుట్టినరోజు తెలుసుకున్నాను:", noTown: "జాబితా నుండి ఊరు ఎంచుకోండి.",
+      lunar: "చాంద్రమాన మాసం", purni: "పూర్ణిమాంత మాసం", solar: "తమిళ సౌర మాసం", share: "WhatsAppలో పంపండి", shareText: "పంచాంగికలో నా నక్షత్ర పుట్టినరోజు తెలుసుకున్నాను:", noTown: "జాబితా నుండి ఊరు ఎంచుకోండి.",
       left: n => n === 0 ? "ఈరోజే!" : n === 1 ? "రేపు" : `${n} రోజుల్లో`, range: "1930 నుండి 2049 వరకు తేదీలు మాత్రమే." },
     ta: { starOf: (n, r) => `27-இல் ${n}-வது நட்சத்திரம் · ${r} ராசி`, starOfS: n => `27-இல் ${n}-வது நட்சத்திரம்`, cal: "என் நாட்காட்டியில் சேர்", datesFor: t => `${t} சூரிய உதயப்படி தேதிகள்`, icsT: s => `${s} நட்சத்திரப் பிறந்தநாள்`, go: "என் நட்சத்திரப் பிறந்தநாளைக் காட்டு", star: "உங்க ஜென்ம நட்சத்திரம்", month: "நீங்க பிறந்த மாதம்", next: "உங்க அடுத்த நட்சத்திரப் பிறந்தநாட்கள்",
       row: "தொடர்ந்து இரண்டு நாள் சூரிய உதயத்தில் இந்த நட்சத்திரம் இருக்கிறது. குடும்பங்களில் வழக்கம் மாறுபடும்; உங்க வீட்டில் எந்த நாள் என்று பெரியவர்களிடம் கேளுங்க.",
@@ -36,9 +38,22 @@ const LUNAR_TA = ["சைத்ரம்","வைசாகம்","ஜ்யே�
       none: "இந்த மாதம் எந்தச் சூரிய உதயத்திலும் இந்த நட்சத்திரம் இல்லை. பகலில் அதிக நேரம் நட்சத்திரம் இருக்கும் நாளைக் காட்டியிருக்கிறோம்; உங்க வீட்டு வழக்கத்தைப் பெரியவர்களிடம் கேளுங்க.",
       change: (a, b, t) => `அன்று ${t}க்கு சந்திரன் ${a}-இலிருந்து ${b}-க்கு மாறியது. உங்க பிறந்த நேரத்துக்குப் பொருந்துவதைத் தேர்ந்தெடுங்க:`,
       pickTime: "பிறந்த தேதியைக் கொடுங்க.", adh: "நீங்க அதிக மாதத்தில் பிறந்தீர்கள்; நட்சத்திரப் பிறந்தநாள் அதே பெயருடைய நிஜ மாதத்தில் கொண்டாடப்படும்.",
-      lunar: "சாந்திரமான மாதம்", solar: "தமிழ் மாதம்", share: "WhatsApp-இல் அனுப்புங்க", shareText: "பஞ்சாங்கிகாவில் என் நட்சத்திரப் பிறந்தநாளைக் கண்டுபிடித்தேன்:", noTown: "பட்டியலிலிருந்து ஊரைத் தேர்ந்தெடுங்க.",
+      lunar: "சாந்திரமான மாதம்", purni: "பௌர்ணமாந்த மாதம்", solar: "தமிழ் மாதம்", share: "WhatsApp-இல் அனுப்புங்க", shareText: "பஞ்சாங்கிகாவில் என் நட்சத்திரப் பிறந்தநாளைக் கண்டுபிடித்தேன்:", noTown: "பட்டியலிலிருந்து ஊரைத் தேர்ந்தெடுங்க.",
       left: n => n === 0 ? "இன்றே!" : n === 1 ? "நாளை" : `இன்னும் ${n} நாளில்`, range: "1930 முதல் 2049 வரையிலான தேதிகள் மட்டும்." },
+    hi: { starOf: (n, r) => `27 में से ${n}वाँ नक्षत्र · ${r} राशि`, starOfS: n => `27 में से ${n}वाँ नक्षत्र`, cal: "मेरे कैलेंडर में जोड़ें", datesFor: t => `${t} के सूर्योदय के अनुसार तारीखें`, icsT: s => `${s} नक्षत्र जन्मदिन`, go: "मेरा नक्षत्र जन्मदिन दिखाएँ", star: "आपका जन्म नक्षत्र", month: "आपका जन्म मास", next: "आपके अगले नक्षत्र जन्मदिन",
+      row: "लगातार दो दिन सूर्योदय के समय यही नक्षत्र है। परिवारों की रीति अलग होती है, इसलिए अपने बड़ों से पूछें कि आपके घर में कौन-सा दिन मनाया जाता है।",
+      twice: "इस मास में यह नक्षत्र दो बार आता है। परिवारों की रीति अलग होती है, इसलिए अपने बड़ों से पूछें कि आपके घर में कौन-सा दिन मनाया जाता है।",
+      none: "इस मास में किसी भी सूर्योदय के समय यह नक्षत्र नहीं है। दिन में जिस दिन यह नक्षत्र सबसे ज़्यादा समय रहता है, वह दिन दिखाया है। अपने बड़ों से पूछें कि आपके घर में कौन-सा दिन मनाया जाता है।",
+      change: (a, b, t) => `उस दिन ${t} पर चंद्रमा ${a} से ${b} में गया। अपने जन्म के समय के अनुसार चुनें:`,
+      pickTime: "कृपया अपनी जन्म की तारीख डालें।", adh: "आपका जन्म अधिक (मल) मास में हुआ। नक्षत्र जन्मदिन उसी नाम के निज मास में मनाया जाता है।",
+      lunar: "अमांत चंद्र मास", purni: "पूर्णिमांत चंद्र मास", solar: "तमिल सौर मास", share: "WhatsApp पर भेजें", shareText: "मैंने पंचांगिका पर अपना नक्षत्र जन्मदिन जाना:", noTown: "सूची में से शहर चुनें।",
+      left: n => n === 0 ? "आज ही!" : n === 1 ? "कल" : `${n} दिन में`, range: "केवल 1930 से 2049 तक की तारीखें।" },
   }[lang];
+  // the month count: "lunar" = amanta (new moon to new moon), "purni" = purnimanta (full moon to full moon), "solar" = Tamil solar month.
+  // true / false (the old way of calling) still mean solar / lunar.
+  const modeOf = m => m === true ? "solar" : m === false ? "lunar" : (m || "lunar");
+  const TM = () => N.TAMIL_MONTH[lang] || (lang === "hi" ? TAMIL_HI : N.TAMIL_MONTH.en);
+  const LM = () => N.LUNAR_MONTH[lang] || LUNAR_TA;
 
   // ---------------------------------------------------------------- data
   let SKY, N, CITIES;
@@ -48,6 +63,13 @@ const LUNAR_TA = ["சைத்ரம்","வைசாகம்","ஜ்யே�
   const nakAt = jd => { const i = bsearch(SKY.nakT, toMin(jd)); return ((SKY.nak.k0 + i) % 27 + 27) % 27; };   // i=-1: the one before
   const signAt = jd => { const i = bsearch(SKY.sunT, toMin(jd)); return ((SKY.sun.k0 + i) % 12 + 12) % 12; };
   const monthIdx = jd => bsearch(SKY.nmT, toMin(jd));
+  // purnimanta month at a moment: in the bright half it is the amanta month; in the dark half (after the full moon)
+  // it is the next month, except in an adhika month, which keeps its name for both halves
+  function purniMonth(jd) {
+    const i = monthIdx(jd), m = SKY.nm.m[i], a = !!SKY.nm.a[i];
+    if (toMin(jd) < SKY.fmT[i] || a) return { mon: m, adh: a };
+    return { mon: (m + 1) % 12, adh: false };
+  }
   const jdOfMin = m => SKY.jd0 + m / 1440;
 
   // ---------------------------------------------------------------- sunrise (as city.js)
@@ -120,8 +142,28 @@ const LUNAR_TA = ["சைத்ரம்","வைசாகம்","ஜ்யே�
     return { days: best ? [best] : [], none: true };
   }
   function nextBirthdays(star, solar, mon, c, nowJD, count) {
-    const res = [];
-    if (solar) {
+    const res = [], mode = modeOf(solar);
+    if (mode === "purni") {
+      // the regular (nija) purnimanta month = dark half of the amanta month before + bright half of the amanta month itself;
+      // when an adhika month falls between the two halves, both halves still make one month
+      let grp = null;
+      const done = () => { if (grp) { const r = starDays(grp.days, star); if (r.days.length && r.days[r.days.length - 1].sr >= nowJD - 1) res.push(r); } grp = null; };
+      const i0 = Math.max(0, monthIdx(nowJD) - 2);
+      for (let i = i0; i < SKY.nmT.length - 1 && res.length < count; i++) {
+        const m = SKY.nm.m[i], a = !!SKY.nm.a[i];
+        const halves = [[SKY.nmT[i], SKY.fmT[i], m, a], [SKY.fmT[i], SKY.nmT[i + 1], a ? m : (m + 1) % 12, a]];
+        for (const [x, y, mm, aa] of halves) {
+          if (mm !== mon || aa) continue;
+          if (grp && x - grp.end > 40 * 1440) done();
+          if (!grp) grp = { days: [], end: y };
+          grp.days.push(...daysIn(jdOfMin(x), jdOfMin(y), c, false)); grp.end = y;
+        }
+        if (grp && SKY.nmT[i + 1] - grp.end > 40 * 1440) done();
+      }
+      if (res.length < count) done();
+      return res;
+    }
+    if (mode === "solar") {
       const i0 = Math.max(0, bsearch(SKY.sunT, toMin(nowJD)) - 1);
       for (let i = i0; i < SKY.sunT.length - 1 && res.length < count; i++) {
         if ((SKY.sun.k0 + i) % 12 !== mon) continue;
@@ -144,7 +186,7 @@ const LUNAR_TA = ["சைத்ரம்","வைசாகம்","ஜ்யே�
   const esc = s => String(s).replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
   function town() {
     const v = $("sb-town").value.trim().toLowerCase();
-    return CITIES.find(c => [c.en, c.te, c.ta, c.slug].some(n => n && n.toLowerCase() === v));
+    return CITIES.find(c => [c.en, c.te, c.ta, c.hi, c.slug].some(n => n && n.toLowerCase() === v));
   }
   function birthJD() {
     const dv = $("sb-date").value; if (!dv) return null;
@@ -156,9 +198,9 @@ const LUNAR_TA = ["சைத்ரம்","வைசாகம்","ஜ்யே�
   const GLYPHS = ["<path d=\"M-7 -2 C-3 -7 5 -6 9 -2 L16 7 C17 10 14 12 11 10 L4 7 C3 11 -1 15 -5 13 C-9 11 -10 4 -7 -2Z\"/>\n<path d=\"M1 -5 C2 -13 -12 -15 -14 -6 C-15 1 -7 3 -5 -2 C-4 -6 -9 -7 -9 -4\"/>\n<circle cx=\"6\" cy=\"1\" r=\"1.2\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M13 9 L15 12\"/>", "<path d=\"M-16 -12 C-14 -4 -9 -4 -7 -6\"/><path d=\"M16 -12 C14 -4 9 -4 7 -6\"/>\n<path d=\"M-7 -6 C-12 -4 -13 2 -10 6 C-8 10 -7 14 -4 16 L4 16 C7 14 8 10 10 6 C13 2 12 -4 7 -6 C4 -8 -4 -8 -7 -6Z\"/>\n<path d=\"M-12 -2 L-17 0\"/><path d=\"M12 -2 L17 0\"/>\n<circle cx=\"-5\" cy=\"1\" r=\"1.2\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"5\" cy=\"1\" r=\"1.2\" fill=\"currentColor\" stroke=\"none\"/>\n<path d=\"M-3 12 C-1 13 1 13 3 12\"/>", "<circle cx=\"-8\" cy=\"-12\" r=\"3.4\"/><path d=\"M-8 -8 L-8 6 M-8 6 L-12 17 M-8 6 L-4 17 M-8 -5 L-2 -1\"/>\n<path d=\"M-13 -9 L-14 6\"/><circle cx=\"-14\" cy=\"-10\" r=\"2.2\"/>\n<circle cx=\"8\" cy=\"-12\" r=\"3.4\"/><path d=\"M8 -8 L4 17 L13 17 L8 -8 M8 -5 L2 -1\"/>\n<path d=\"M14 -16 L12 8\"/><ellipse cx=\"11.6\" cy=\"11\" rx=\"3\" ry=\"4\"/>", "<ellipse cx=\"0\" cy=\"3\" rx=\"10\" ry=\"7\"/>\n<path d=\"M-8 -2 L-12 -9 M-12 -9 C-17 -10 -18 -16 -14 -17 M-12 -9 C-9 -13 -11 -17 -14 -17\"/>\n<path d=\"M8 -2 L12 -9 M12 -9 C17 -10 18 -16 14 -17 M12 -9 C9 -13 11 -17 14 -17\"/>\n<path d=\"M-9 6 L-16 9 M-9 9 L-14 14 M-6 10 L-9 16 M9 6 L16 9 M9 9 L14 14 M6 10 L9 16\"/>\n<circle cx=\"-3\" cy=\"-1\" r=\"1\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"3\" cy=\"-1\" r=\"1\" fill=\"currentColor\" stroke=\"none\"/>", "<path d=\"M0 -17 L4 -13 L9 -15 L10 -10 L15 -9 L13 -4 L17 0 L13 4 L15 9 L10 10 L9 15 L4 13 L0 17 L-4 13 L-9 15 L-10 10 L-15 9 L-13 4 L-17 0 L-13 -4 L-15 -9 L-10 -10 L-9 -15 L-4 -13Z\"/>\n<path d=\"M-7 -4 C-7 -9 7 -9 7 -4 L7 3 C7 8 3 10 0 10 C-3 10 -7 8 -7 3Z\"/>\n<circle cx=\"-3\" cy=\"-2\" r=\"1.1\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"3\" cy=\"-2\" r=\"1.1\" fill=\"currentColor\" stroke=\"none\"/>\n<path d=\"M-2 3 L0 5 L2 3 M0 5 L0 7\"/>", "<path d=\"M-18 9 C-10 17 10 17 18 9 Z\"/>\n<circle cx=\"0\" cy=\"-12\" r=\"3.4\"/><path d=\"M0 -8 L-6 9 L6 9 Z\"/>\n<path d=\"M-2 -4 L-9 -6\"/><path d=\"M-11 -7 C-12 -10 -10 -13 -10 -13 C-10 -13 -8 -10 -9 -7Z\" fill=\"currentColor\"/>\n<path d=\"M2 -4 L10 -2 M10 -2 L12 -9 M12 -9 L10 -12 M12 -9 L15 -11 M12 -9 L13 -13\"/>", "<path d=\"M0 -15 L0 15 M-6 15 L6 15\"/><circle cx=\"0\" cy=\"-17\" r=\"2\"/>\n<path d=\"M-15 -10 L15 -10\"/>\n<path d=\"M-15 -10 L-19 3 M-15 -10 L-11 3 M-20 3 C-20 8 -10 8 -10 3Z\"/>\n<path d=\"M15 -10 L11 3 M15 -10 L19 3 M10 3 C10 8 20 8 20 3Z\"/>", "<ellipse cx=\"-4\" cy=\"5\" rx=\"7\" ry=\"4.5\"/>\n<path d=\"M3 4 C9 4 12 0 12 -6 C12 -12 7 -14 5 -11 L7 -8 L3 -9\"/>\n<path d=\"M-10 3 L-15 -2 M-15 -2 C-19 -2 -19 -7 -16 -8 M-15 -2 C-13 -5 -14 -8 -16 -8\"/>\n<path d=\"M-10 7 L-15 10 M-6 9 L-9 14 M-2 9 L-2 14 M2 8 L5 13\"/>", "<path d=\"M-6 -18 C10 -10 10 10 -6 18\"/><path d=\"M-6 -18 L-6 18\"/>\n<path d=\"M-16 0 L16 0 M16 0 L11 -4 M16 0 L11 4 M-16 0 L-19 -3 M-16 0 L-19 3\"/>", "<path d=\"M-16 -4 C-18 -12 -10 -16 -6 -10 C-4 -7 -7 -5 -9 -7\"/>\n<path d=\"M-6 -10 C0 -10 6 -6 10 -2 C12 0 14 2 18 0 C16 4 14 6 12 4 C14 8 18 10 16 14 C12 12 9 8 8 6 C4 10 -4 10 -8 6 C-10 4 -13 2 -16 -4Z\"/>\n<path d=\"M-13 1 L-8 3\"/><circle cx=\"-7\" cy=\"-4\" r=\"1.1\" fill=\"currentColor\" stroke=\"none\"/>\n<path d=\"M-2 0 L2 2 M0 4 L4 5\"/>", "<path d=\"M-7 -8 L7 -8 M-5 -8 L-5 -5 C-15 -2 -15 14 -6 16 L6 16 C15 14 15 -2 5 -5 L5 -8\"/>\n<path d=\"M0 -9 C-1 -14 -5 -16 -8 -15 C-6 -12 -3 -10 0 -9 C1 -14 5 -16 8 -15 C6 -12 3 -10 0 -9 C0 -13 0 -16 0 -18\"/>\n<path d=\"M-11 3 L11 3 M-10 8 L10 8\"/>", "<path d=\"M-16 -6 C-10 -13 2 -13 8 -6 L13 -10 L13 -2 L8 -6 C2 1 -10 1 -16 -6Z\"/>\n<circle cx=\"-11\" cy=\"-7\" r=\"1\" fill=\"currentColor\" stroke=\"none\"/>\n<path d=\"M16 6 C10 13 -2 13 -8 6 L-13 10 L-13 2 L-8 6 C-2 -1 10 -1 16 6Z\"/>\n<circle cx=\"11\" cy=\"7\" r=\"1\" fill=\"currentColor\" stroke=\"none\"/>"];
   // "Your next star birthdays" panel, as designed on 9 Dec (also used for the example on the page)
   function panel(o) {
-    const { star, mon, solar, adh, c, list, choice, kicker } = o;
+    const { star, mon, adh, c, list, choice, kicker } = o, mode = modeOf(o.solar), solar = mode === "solar";
     const now = Date.now() / 864e5 + 2440587.5, today = Math.floor((now + IST - 2440587.5));
-    const mname = solar ? N.TAMIL_MONTH[lang === "te" ? "en" : lang][mon] : (N.LUNAR_MONTH[lang] || LUNAR_TA)[mon];
+    const mname = solar ? (lang === "te" ? N.TAMIL_MONTH.en : TM())[mon] : (adh ? (N.ADHIKA[lang] || (lang === "ta" ? "அதிக " : "")) : "") + LM()[mon];
     const sname = N.NAKSHATRA[lang][star], rasi = Math.floor((star + 0.5) * 40 / 3 / 30), rname = N.RASI[lang][rasi];
     const tname = lang === "en" ? c.en : (c[lang] || c.en);
     // wheel: 12 rasi pictures, 27 star dots, the birth star lit with the Moon beside it
@@ -173,13 +215,13 @@ const LUNAR_TA = ["சைத்ரம்","வைசாகம்","ஜ்யே�
       if (k === star) { const [mx, my] = P(deg, 78); w += `<circle cx="${f(x)}" cy="${f(y)}" r="11" fill="#F2A541" opacity="0.25" class="tsPulse"/><circle class="tsTw" cx="${f(x)}" cy="${f(y)}" r="5" fill="#FFD27A"/><circle cx="${f(mx)}" cy="${f(my)}" r="9" fill="#FFFDF5" stroke="#E8B84A" stroke-width="1"/>`; }
       else w += `<circle cx="${f(x)}" cy="${f(y)}" r="2" fill="#FBF5EA" opacity="0.7"/>`; }
     const big = lang === "en";
-    w += `<text x="150" y="146" text-anchor="middle" font-family="${big ? "Marcellus, serif" : "'Noto Sans Telugu','Noto Sans Tamil',sans-serif"}" font-size="${big ? 30 : 22}" font-weight="${big ? 400 : 700}" fill="#F2A541">${esc(sname)}</text>`
-      + `<text x="150" y="170" text-anchor="middle" font-family="Inter, 'Noto Sans Telugu','Noto Sans Tamil', sans-serif" font-size="12" font-weight="600" fill="#EAD9C2" letter-spacing="${big ? 1.5 : 0}">${esc(T.starOfS(star + 1))}</text>`;
+    w += `<text x="150" y="146" text-anchor="middle" font-family="${big ? "Marcellus, serif" : "'Noto Sans Telugu','Noto Sans Tamil','Noto Sans Devanagari',sans-serif"}" font-size="${big ? 30 : 22}" font-weight="${big ? 400 : 700}" fill="#F2A541">${esc(sname)}</text>`
+      + `<text x="150" y="170" text-anchor="middle" font-family="Inter, 'Noto Sans Telugu','Noto Sans Tamil','Noto Sans Devanagari', sans-serif" font-size="12" font-weight="600" fill="#EAD9C2" letter-spacing="${big ? 1.5 : 0}">${esc(T.starOfS(star + 1))}</text>`;
     let h = `<section class="sbr">${kicker ? `<p class="sbr-k">${esc(kicker)}</p>` : ""}${choice || ""}<div class="sbr-g">`
       + `<div class="sbr-w"><svg viewBox="0 0 300 300" role="img" aria-label="${esc(sname)}">${w}</svg></div><div class="sbr-r">`
       + `<div class="sbr-cards"><div><span>${esc(T.star)}</span><b>${esc(sname)}</b><span>${esc(T.starOf(star + 1, rname))}</span></div>`
-      + `<div><span>${esc(T.month)}</span><b>${esc(mname)}</b><span>${esc((solar ? T.solar : T.lunar).replace(/^./, ch => ch.toUpperCase()))}</span></div></div>`;
-    if (adh) h += `<p class="sbr-adh">${esc(T.adh)}</p>`;
+      + `<div><span>${esc(T.month)}</span><b>${esc(mname)}</b><span>${esc((T[mode] || T.lunar).replace(/^./, ch => ch.toUpperCase()))}</span></div></div>`;
+    if (adh && !solar) h += `<p class="sbr-adh">${esc(T.adh)}</p>`;   // an adhika month has no meaning in the Tamil solar count
     h += `<h2>${esc(T.next)}</h2><ol class="sbr-l">`;
     let first = "", n0 = 0, ics = "";
     list.forEach(r => {
@@ -213,7 +255,7 @@ const LUNAR_TA = ["சைத்ரம்","வைசாகம்","ஜ்யே�
     return panel({ star, mon, solar, adh, c, list: nextBirthdays(star, solar, mon, c, now, 3), kicker });
   }
   function run() {
-    const solar = $("sb-cal").value === "solar";
+    const mode = modeOf($("sb-cal").value), solar = mode;
     if (!$("sb-mode-known").checked && $("sb-tz").value === "") { $("sb-tz").focus(); return; }   // unknown place: time zone not chosen yet
     if ($("sb-mode-known").checked) {
       show(+$("sb-kstar").value, +$("sb-kmon").value, solar, false, "");
@@ -221,7 +263,8 @@ const LUNAR_TA = ["சைத்ரம்","வைசாகம்","ஜ்யே�
     }
     const jd = birthJD(); if (jd == null) { out.innerHTML = `<p class="sb-warn">${esc(T.pickTime)}</p>`; return; }
     if (jd < SKY.jd0 + 1 || jd > SKY.jd0 + SKY.nmT[SKY.nmT.length - 1] / 1440 - 400) { out.innerHTML = `<p class="sb-warn">${esc(T.range)}</p>`; return; }
-    const i = monthIdx(jd), mon = solar ? signAt(jd) : SKY.nm.m[i], adh = !solar && !!SKY.nm.a[i];
+    const i = monthIdx(jd), pm = mode === "purni" ? purniMonth(jd) : null;
+    const mon = mode === "solar" ? signAt(jd) : pm ? pm.mon : SKY.nm.m[i], adh = mode === "solar" ? false : pm ? pm.adh : !!SKY.nm.a[i];
     let star = nakAt(jd), choice = "";
     if ($("sb-unknown").checked) {                 // time not known: does the star change that day?
       const off = +$("sb-tz").value, [y, m, d] = $("sb-date").value.split("-").map(Number);
@@ -240,20 +283,21 @@ const LUNAR_TA = ["சைத்ரம்","வைசாகம்","ஜ்யே�
   // ---------------------------------------------------------------- load
   Promise.all([fetch("/data/star/sky.json").then(r => r.json()), fetch("/data/names.json").then(r => r.json()), fetch("/data/star/cities.json").then(r => r.json())])
     .then(([s, n, c]) => {
-      SKY = s; SKY.nakT = unpack(s.nak.d); SKY.sunT = unpack(s.sun.d); SKY.nmT = unpack(s.nm.d); N = n;
-      CITIES = c.map(([slug, en, te, ta, lat, lon]) => ({ slug, en, te, ta, lat, lon }));
+      SKY = s; SKY.nakT = unpack(s.nak.d); SKY.sunT = unpack(s.sun.d); SKY.nmT = unpack(s.nm.d); SKY.fmT = s.fm ? unpack(s.fm.d) : null; N = n;
+      CITIES = c.map(([slug, en, te, ta, lat, lon, hi]) => ({ slug, en, te, ta, lat, lon, hi }));
+      if (!SKY.fmT) document.querySelectorAll('input[name=sbx-cal][value=purni]').forEach(r => { r.closest("label").hidden = true; });   // older sky.json: no full moons
       // 12 US cities (same as the USA pages), so US families get dates for their own sunrise
-      [["new-york", "New York", "న్యూయార్క్", "நியூயார்க்", 40.7128, -74.006], ["new-jersey", "New Jersey (Edison)", "న్యూజెర్సీ (ఎడిసన్)", "நியூ ஜெர்சி (எடிசன்)", 40.5187, -74.4121],
-       ["washington-dc", "Washington DC", "వాషింగ్టన్ డీసీ", "வாஷிங்டன் டிசி", 38.9072, -77.0369], ["atlanta", "Atlanta", "అట్లాంటా", "அட்லாண்டா", 33.749, -84.388],
-       ["charlotte", "Charlotte", "షార్లెట్", "சார்லட்", 35.2271, -80.8431], ["chicago", "Chicago", "చికాగో", "சிகாகோ", 41.8781, -87.6298],
-       ["dallas", "Dallas", "డల్లాస్", "டல்லாஸ்", 32.7767, -96.797], ["houston", "Houston", "హ్యూస్టన్", "ஹூஸ்டன்", 29.7604, -95.3698],
-       ["phoenix", "Phoenix", "ఫీనిక్స్", "ஃபீனிக்ஸ்", 33.4484, -112.074], ["bay-area", "San Francisco Bay Area (San Jose)", "బే ఏరియా (శాన్ హోసే)", "பே ஏரியா (சான் ஹோசே)", 37.3382, -121.8863],
-       ["los-angeles", "Los Angeles", "లాస్ ఏంజిలెస్", "லாஸ் ஏஞ்சலஸ்", 34.0522, -118.2437], ["seattle", "Seattle", "సియాటిల్", "சியாட்டில்", 47.6062, -122.3321]]
-        .forEach(([slug, en, te, ta, lat, lon]) => CITIES.push({ slug, en, te, ta, lat, lon, us: true }));
+      [["new-york", "New York", "న్యూయార్క్", "நியூயார்க்", 40.7128, -74.006, "न्यूयॉर्क"], ["new-jersey", "New Jersey (Edison)", "న్యూజెర్సీ (ఎడిసన్)", "நியூ ஜெர்சி (எடிசன்)", 40.5187, -74.4121, "न्यू जर्सी (एडिसन)"],
+       ["washington-dc", "Washington DC", "వాషింగ్టన్ డీసీ", "வாஷிங்டன் டிசி", 38.9072, -77.0369, "वॉशिंगटन डीसी"], ["atlanta", "Atlanta", "అట్లాంటా", "அட்லாண்டா", 33.749, -84.388, "अटलांटा"],
+       ["charlotte", "Charlotte", "షార్లెట్", "சார்லட்", 35.2271, -80.8431, "शार्लट"], ["chicago", "Chicago", "చికాగో", "சிகாகோ", 41.8781, -87.6298, "शिकागो"],
+       ["dallas", "Dallas", "డల్లాస్", "டல்லாஸ்", 32.7767, -96.797, "डैलस"], ["houston", "Houston", "హ్యూస్టన్", "ஹூஸ்டன்", 29.7604, -95.3698, "ह्यूस्टन"],
+       ["phoenix", "Phoenix", "ఫీనిక్స్", "ஃபீனிக்ஸ்", 33.4484, -112.074, "फ़ीनिक्स"], ["bay-area", "San Francisco Bay Area (San Jose)", "బే ఏరియా (శాన్ హోసే)", "பே ஏரியா (சான் ஹோசே)", 37.3382, -121.8863, "बे एरिया (सैन होज़े)"],
+       ["los-angeles", "Los Angeles", "లాస్ ఏంజిలెస్", "லாஸ் ஏஞ்சலஸ்", 34.0522, -118.2437, "लॉस एंजेलिस"], ["seattle", "Seattle", "సియాటిల్", "சியாட்டில்", 47.6062, -122.3321, "सिएटल"]]
+        .forEach(([slug, en, te, ta, lat, lon, hi]) => CITIES.push({ slug, en, te, ta, lat, lon, hi, us: true }));
       $("sb-towns").innerHTML = CITIES.map(x => `<option value="${esc(x[lang] || x.en)}">`).join("");
       const ks = $("sb-kstar"); ks.innerHTML = N.NAKSHATRA[lang].map((x, i) => `<option value="${i}">${esc(x)}</option>`).join("");
       const fillMon = () => { const solar = $("sb-cal").value === "solar";
-        $("sb-kmon").innerHTML = (solar ? N.TAMIL_MONTH[lang === "te" ? "en" : lang] : (N.LUNAR_MONTH[lang] || LUNAR_TA)).map((x, i) => `<option value="${i}">${esc(x)}</option>`).join(""); };
+        $("sb-kmon").innerHTML = (solar ? (lang === "te" ? N.TAMIL_MONTH.en : TM()) : LM()).map((x, i) => `<option value="${i}">${esc(x)}</option>`).join(""); };
       fillMon(); $("sb-cal").onchange = () => { fillMon(); if (out.innerHTML) run(); };
       const known = () => { const k = $("sb-mode-known").checked; $("sb-birth").hidden = k; $("sb-known").hidden = !k; };
       $("sb-mode-known").onchange = known; $("sb-mode-birth").onchange = known; known();
@@ -261,6 +305,6 @@ const LUNAR_TA = ["சைத்ரம்","வைசாகம்","ஜ்யே�
       $("sb-date").onchange = () => { app.dataset.pick = -1; };
       $("sb-go").disabled = false;
       $("sb-form").onsubmit = e => { e.preventDefault(); run(); };
-      window.__sb = { nakAt, signAt, nextBirthdays, dayInfo, example, CITIES: () => CITIES, SKY: () => SKY };   // for tests
+      window.__sb = { nakAt, signAt, nextBirthdays, purniMonth, dayInfo, example, CITIES: () => CITIES, SKY: () => SKY };   // for tests
     });
 })();
