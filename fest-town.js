@@ -53,6 +53,10 @@
       const st = b > s.ss && b < pe ? b : s.ss;
       return span(st, Math.min(pe, e));
     }
+    if (k === "rakhi") {
+      const pe = s.ss + night / 5, b = +li.dataset.b, e = +li.dataset.e || Infinity;
+      return span(Math.max(s.sr, b), Math.min(pe, e));
+    }
     if (k === "nombu") { const m = +li.dataset.m; return m >= s.sr && m < s.ss ? span(s.sr, m) : null; }
     if (k === "snan") return span(s.sr - (s.sr - s.pss) * 4 / 30, s.sr);
     if (k === "madhyahna") { const e = +li.dataset.e || Infinity; return span(s.sr + 2 * part, Math.min(s.sr + 3 * part, e)); }
