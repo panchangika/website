@@ -236,7 +236,7 @@ html[lang=te] .legal h2,html[lang=ta] .legal h2{font-size:21px;line-height:1.4}
 .st-list li.soon{color:var(--muted);padding:12px 0}
 
 /* stotram page: read like a prayer book */
-.st-pic{float:right;width:118px;margin:6px 0 14px 18px;padding:6px;background:linear-gradient(135deg,#F3DC9A,#C9973A 45%,#F0D488 70%,#A87A25);box-shadow:0 0 0 1px #8A6418,inset 0 0 0 1px rgba(255,240,200,.7),var(--lift);
+.st-pic{float:right;width:160px;margin:6px 0 14px 18px;padding:6px;background:linear-gradient(135deg,#F3DC9A,#C9973A 45%,#F0D488 70%,#A87A25);box-shadow:0 0 0 1px #8A6418,inset 0 0 0 1px rgba(255,240,200,.7),var(--lift);
   border-radius:0}
 .st-pic img{width:100%;height:auto;display:block;border-radius:0}   /* founder: rectangle frame, the deity picture is never cut or rounded */
 .verse{clear:both;margin:0;padding:26px 4px 22px;text-align:center;border-top:1px solid var(--hair);position:relative}
@@ -338,7 +338,7 @@ html[lang=te] .citylist h2,html[lang=ta] .citylist h2{font-family:var(--body);fo
   .citylist + .after{padding:0 16px}
   .citylist ul{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}
   html[lang=ta] .citylist li a{font-size:16px}
-  .st-pic{width:104px}
+  .st-pic{width:140px}
   .verse .tx{font-size:1.2em}
   .deftip{max-width:calc(100vw - 24px)}
 }
@@ -384,7 +384,7 @@ html[lang=te] .citylist h2,html[lang=ta] .citylist h2{font-family:var(--body);fo
 .sheet .mytown a,.sheet .callink a{color:#F6CF7E;text-decoration:underline;text-underline-offset:3px;display:inline-block;padding:8px 2px;margin:-8px 0}
 @media print{ .sheet .mytown,.sheet .callink{display:none} }
 /* stotram pages on phones: picture above the text so long names (Mahamrityunjaya) never split mid-word (26 Nov) */
-@media (max-width:480px){ .st-pic{float:none;width:132px;margin:8px auto 12px} }
+@media (max-width:480px){ .st-pic{float:none;width:170px;margin:8px auto 12px} }
 /* ---- Find your star birthday (27 Nov 2026) ---- */
 .sb-form{display:grid;gap:14px;background:#fff;border:1px solid #ead9b8;border-radius:16px;padding:18px;margin:18px 0}
 .sb-form label{display:grid;gap:6px;font-weight:600;color:#6B1E2E}
