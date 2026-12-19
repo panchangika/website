@@ -133,7 +133,7 @@
     en: ["https://t.me/panchangika_en", "https://www.youtube.com/@Panchangika", null,   // English Instagram closed (13 Dec)
          "/stotrams/", "https://whatsapp.com/channel/0029VbED6csKQuJRkevtPc3c"],
     // Hindi channels (27 Nov 2026); no Hindi Instagram yet: the English one
-    hi: ["https://t.me/panchangika_hi", "https://www.youtube.com/@PanchangikaHindi", null, "/stotrams/", "https://whatsapp.com/channel/0029VbEJmADA2pLF3rHCHU2o"],
+    hi: ["https://t.me/panchangika_hi", "https://www.youtube.com/@PanchangikaHindi", null, "/hi/stotrams/", "https://whatsapp.com/channel/0029VbEJmADA2pLF3rHCHU2o"],
   };
 
   const $ = id => document.getElementById(id);
@@ -415,7 +415,7 @@
   const NAVP = {
     today: { en: "/", te: "/te/", ta: "/ta/", hi: "/hi/" }, city: { en: "/city/", te: "/te/city/", ta: "/ta/city/", hi: "/hi/city/" },
     festivals: { en: "/festivals/", te: "/te/festivals/", ta: "/ta/festivals/", hi: "/hi/festivals/" }, calendar: { en: "/calendar/", te: "/te/calendar/", ta: "/ta/calendar/", hi: "/hi/calendar/" },
-    star: { en: "/star-birthday/", te: "/te/star-birthday/", ta: "/ta/star-birthday/", hi: "/hi/star-birthday/" }, stotrams: { en: "/stotrams/", te: "/te/stotrams/", ta: "/ta/stotrams/" },
+    star: { en: "/star-birthday/", te: "/te/star-birthday/", ta: "/ta/star-birthday/", hi: "/hi/star-birthday/" }, stotrams: { en: "/stotrams/", te: "/te/stotrams/", ta: "/ta/stotrams/", hi: "/hi/stotrams/" },
     usa: { en: "/usa/", te: "/te/usa/", ta: "/ta/usa/", hi: "/hi/usa/" }, baby: { en: "/baby-names/", te: "/te/baby-names/", ta: "/ta/baby-names/", hi: "/hi/baby-names/" },
     dates: { en: "/dates/", te: "/te/dates/", ta: "/ta/dates/", hi: "/hi/dates/" }, guide: { en: "/meanings/" },
   };

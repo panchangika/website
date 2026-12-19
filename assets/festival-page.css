@@ -135,3 +135,5 @@ html[lang=te] .ve-tc h3,html[lang=ta] .ve-tc h3,html[lang=hi] .ve-tc h3{font:700
   .fd-tbl{font-size:14px}
   .fd-tbl td{padding:9px 6px 9px 0}
 }
+/* 18 Dec 2026: the Vaikunta Ekadashi picture is portrait (founder's picture of Lord Venkateswara) */
+.fd-tall img{max-width:440px;margin:0 auto}

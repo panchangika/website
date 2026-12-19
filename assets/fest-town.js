@@ -36,13 +36,33 @@
     const sr = ev(mid + 0.25 - lon / 360 + 82.5 / 360, lat, lon, true);
     const ss = ev(sr + 0.47, lat, lon, false);
     const pss = ev(sr - 0.53, lat, lon, false);      // the sunset before this sunrise
-    return { sr, ss, pss };
+    const nsr = ev(sr + 1, lat, lon, true);           // the next sunrise
+    return { sr, ss, pss, nsr };
   }
 
   function times(li, lat, lon) {
     const k = li.dataset.k, s = sunDay(li.dataset.d, lat, lon), day = s.ss - s.sr, part = day / 5;
     if (k === "sunrise") return clock(s.sr);
+    if (k === "sunset") return clock(s.ss);
+    const night = s.nsr - s.ss;
+    if (k === "nishita") return span(s.ss + 7 * night / 15, s.ss + 8 * night / 15);
+    if (k === "prahar") { const p = +li.dataset.p; return span(s.ss + p * night / 4, s.ss + (p + 1) * night / 4); }
+    if (k === "sparana") { const e = +li.dataset.e; return e > s.nsr ? span(s.nsr, e) : null; }
+    if (k === "holika") {
+      const pe = s.ss + night / 5, b = +li.dataset.b, e = +li.dataset.e || Infinity;
+      const st = b > s.ss && b < pe ? b : s.ss;
+      return span(st, Math.min(pe, e));
+    }
+    if (k === "rakhi") {
+      const pe = s.ss + night / 5, b = +li.dataset.b, e = +li.dataset.e || Infinity;
+      return span(Math.max(s.sr, b), Math.min(pe, e));
+    }
+    if (k === "nombu") { const m = +li.dataset.m; return m >= s.sr && m < s.ss ? span(s.sr, m) : null; }
     if (k === "snan") return span(s.sr - (s.sr - s.pss) * 4 / 30, s.sr);
+    if (k === "madhyahna") { const e = +li.dataset.e || Infinity; return span(s.sr + 2 * part, Math.min(s.sr + 3 * part, e)); }
+    if (k === "muh") return span(s.sr + (+li.dataset.a) * day / 15, s.sr + (+li.dataset.b) * day / 15);
+    if (k === "mmoment") return clock(s.sr + 2.5 * part);
+    if (k === "sayana") return span(s.sr + 4 * part, s.ss);
     if (k === "pooja") { const e = +li.dataset.e || Infinity; return span(s.sr, Math.min(s.sr + day / 2, e)); }
     if (k === "punya" || k === "maha") {
       const m = +li.dataset.m;
