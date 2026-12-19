@@ -40,6 +40,11 @@
     return { sr, ss, pss, nsr };
   }
 
+  // Moonrise and Vrishabha lagna times for each town (worked out by the engine, fest_sky.py): minutes after 00:00 IST
+  let SKY = null;
+  const toJd = (iso, min) => BASE_JD + ((Date.UTC(+iso.slice(0, 4), +iso.slice(5, 7) - 1, +iso.slice(8, 10)) - Date.UTC(2026, 0, 1)) / 6e4 + min) / 1440;
+  const SKY_K = ["vrish", "lpuja", "mrise", "mupa", "msnan"];
+
   function times(li, lat, lon) {
     const k = li.dataset.k, s = sunDay(li.dataset.d, lat, lon), day = s.ss - s.sr, part = day / 5;
     if (k === "sunrise") return clock(s.sr);
@@ -53,14 +58,35 @@
       const st = b > s.ss && b < pe ? b : s.ss;
       return span(st, Math.min(pe, e));
     }
+    if (k === "nombu") { const m = +li.dataset.m; return m >= s.sr && m < s.ss ? span(s.sr, m) : null; }
+    if (k === "snan") return span(s.sr - (s.sr - s.pss) * 4 / 30, s.sr);
+    if (k === "madhyahna") { const e = +li.dataset.e || Infinity; return span(s.sr + 2 * part, Math.min(s.sr + 3 * part, e)); }
     if (k === "rakhi") {
       const pe = s.ss + night / 5, b = +li.dataset.b, e = +li.dataset.e || Infinity;
       return span(Math.max(s.sr, b), Math.min(pe, e));
     }
-    if (k === "nombu") { const m = +li.dataset.m; return m >= s.sr && m < s.ss ? span(s.sr, m) : null; }
-    if (k === "snan") return span(s.sr - (s.sr - s.pss) * 4 / 30, s.sr);
-    if (k === "madhyahna") { const e = +li.dataset.e || Infinity; return span(s.sr + 2 * part, Math.min(s.sr + 3 * part, e)); }
-    if (k === "muh") return span(s.sr + (+li.dataset.a) * day / 15, s.sr + (+li.dataset.b) * day / 15);
+    if (k === "muh") {
+      const a = s.sr + (+li.dataset.a) * day / 15, st = li.dataset.s ? Math.max(a, +li.dataset.s) : a;   // data-s: not before the tithi starts
+      return span(st, s.sr + (+li.dataset.b) * day / 15);
+    }
+    if (k === "prad") return span(s.ss, s.ss + night / 5);
+    if (k === "kpuja") return span(s.ss, s.ss + night / 10);
+    if (k === "vrish" || k === "lpuja") {
+      const w = SKY && SKY.vrish[li.dataset.d] && SKY.vrish[li.dataset.d][town.slug];
+      if (!w) return undefined;
+      const va = toJd(li.dataset.d, w[0]), vb = toJd(li.dataset.d, w[1]);
+      if (k === "vrish") return span(va, vb);
+      // Lakshmi / Dhanteras pooja: pradosh, Vrishabha and the tithi together; if that is under 24 minutes, pradosh in the tithi
+      const pe = s.ss + night / 5, tb = +li.dataset.b || 0, te = +li.dataset.e || Infinity;
+      const a = Math.max(s.ss, va, tb), b = Math.min(pe, vb, te);
+      return b - a >= 24 / 1440 ? span(a, b) : span(Math.max(s.ss, tb), Math.min(pe, te));
+    }
+    if (k === "mrise" || k === "mupa" || k === "msnan") {
+      const m = SKY && SKY.moon[li.dataset.mk] && SKY.moon[li.dataset.mk][town.slug];
+      if (m === undefined || m === null) return undefined;
+      const mr = toJd(li.dataset.d, m);
+      return k === "mrise" ? clock(mr) : k === "mupa" ? span(s.sr, mr) : span(mr, s.sr);
+    }
     if (k === "mmoment") return clock(s.sr + 2.5 * part);
     if (k === "sayana") return span(s.sr + 4 * part, s.ss);
     if (k === "pooja") { const e = +li.dataset.e || Infinity; return span(s.sr, Math.min(s.sr + day / 2, e)); }
@@ -80,14 +106,20 @@
     return null;
   }
 
-  fetch(pre + "/city/" + town.slug + "/").then(r => r.ok ? r.text() : "").then(html => {
+  const lis = Array.from(box.querySelectorAll("li[data-k]"));
+  const needSky = lis.some(li => SKY_K.includes(li.dataset.k));
+  const sky = needSky ? fetch("/assets/fest-sky.json").then(r => r.ok ? r.json() : null).catch(() => null) : Promise.resolve(null);
+  Promise.all([fetch(pre + "/city/" + town.slug + "/").then(r => r.ok ? r.text() : ""), sky]).then(([html, j]) => {
+    SKY = j;
     const m = html.match(/data-lat="([-0-9.]+)" data-lon="([-0-9.]+)" data-name="([^"]*)"/);
     if (!m) return;
     const lat = +m[1], lon = +m[2];
     const name = (town.names && town.names[lang]) || m[3];
+    const out = lis.map(li => times(li, lat, lon));
+    if (out.some(t => t === undefined)) return;     // a moonrise or lagna time is missing for this town: keep the city's times
     let done = 0;
-    box.querySelectorAll("li[data-k]").forEach(li => {
-      const t = times(li, lat, lon), tv = li.querySelector(".tv");
+    lis.forEach((li, n) => {
+      const t = out[n], tv = li.querySelector(".tv");
       if (t && tv) { tv.textContent = t; done++; }
     });
     if (!done) return;
