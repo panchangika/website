@@ -1,0 +1,116 @@
+/* Your Day page: light green boxes, maroon for what is picked (founder's choice, 22 Dec 2026) */
+/* Panchangika · Your readings (16 Dec 2026). Uses the colours of style.css; the form reuses .sb-form. */
+#rd-form[hidden]{display:none}
+.rd-sample{background:#fff7e6;border:1px dashed var(--gold);border-radius:var(--r-sm);padding:10px 14px;color:var(--muted);font-size:15px}
+.rd-note{background:#fff7e6;border-left:4px solid var(--gold);border-radius:var(--r-sm);padding:10px 14px;font-size:15px}
+.rd-warn{color:#9b2d2d;font-weight:600}
+.rd-small{font-size:14px;color:var(--muted)}
+.rd-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin:18px 0 6px}
+.rd-hello{font:400 24px/1.25 var(--display);color:var(--maroon);margin:0}
+html[lang=te] .rd-hello,html[lang=ta] .rd-hello{font-family:var(--body);font-weight:700;font-size:20px}
+.rd-born{margin:2px 0 0;color:var(--muted);font-size:15px}
+.rd-link{font:inherit;font-size:15px;background:none;border:0;color:var(--maroon);text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:10px 0;min-height:44px}
+.rd-pick{font:inherit;padding:6px 14px;margin:6px 6px 0 0;border:1px solid var(--saffron);border-radius:999px;background:#fff;color:var(--maroon);cursor:pointer;min-height:40px}
+.rd-pick.on{background:var(--saffron);color:#fff}
+.rd-tabs{display:flex;gap:4px;background:var(--sand);border:1px solid var(--line);border-radius:999px;padding:4px;margin:16px 0}
+.rd-tabs button{flex:1;font:600 15px/1 var(--body);border:0;background:none;color:var(--muted);border-radius:999px;min-height:44px;cursor:pointer}
+.rd-tabs button[aria-selected=true]{background:var(--maroon);color:#FFF4E2}
+.rd-day{border-radius:var(--r-md);padding:18px 20px;background:#F4FAF4;border:1px solid #DAEDDD;border-top:6px solid var(--gold);box-shadow:var(--lift)}
+.rd-day h2{font:400 30px/1.2 var(--display);color:var(--maroon);margin:2px 0 6px;border:0;padding:0}
+html[lang=te] .rd-day h2,html[lang=ta] .rd-day h2{font-family:var(--body);font-weight:700;font-size:23px;line-height:1.4}
+.rd-day p{margin:0}
+.rd-day .rd-date{color:var(--muted);font-size:15px}
+.rd-day.rd-good{border-top-color:var(--saffron)}
+.rd-day.rd-steady{border-top-color:var(--gold)}
+.rd-day.rd-mixed{border-top-color:var(--gold-l)}
+.rd-day.rd-gentle{border-top-color:#8d7fa8}
+.legal .rd-out h3,#rd-out h3{font-size:18px;color:var(--maroon);margin:26px 0 8px}
+.rd-why{padding-left:20px;margin:0}
+.rd-why li{margin:0 0 8px}
+.rd-times,.rd-list,.rd-week{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.rd-times li,.rd-list li{background:#F4FAF4;border:1px solid #DAEDDD;border-left:6px solid var(--gold);border-radius:10px;padding:10px 14px;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+.rd-times li span,.rd-list li span{color:var(--saffron-t);font-weight:600;min-width:9em}
+.rd-times li small{color:var(--muted);font-size:13px}
+.rd-times li.rd-good{border-left-color:var(--saffron)}
+.rd-times li.rd-keep{border-left-color:var(--maroon)}
+.rd-fact{background:#E5F3E7;border-radius:var(--r-sm);padding:12px 14px}
+.rd-week li{background:#F4FAF4;border:1px solid #DAEDDD;border-left:6px solid var(--gold);border-radius:10px;padding:10px 14px}
+.rd-week li div{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.rd-week li p{margin:4px 0 0}
+.rd-week li.rd-good{border-left-color:var(--saffron)}
+.rd-week li.rd-gentle{border-left-color:#8d7fa8}
+.rd-badge{font-size:14px;font-weight:600;color:var(--maroon);background:var(--sand);border-radius:999px;padding:2px 10px}
+.rd-h2{font:400 24px/1.25 var(--display);color:var(--maroon);margin:8px 0 6px;border:0!important;padding:0!important}
+html[lang=te] .rd-h2,html[lang=ta] .rd-h2{font-family:var(--body);font-weight:700;font-size:20px}
+.rd-lock{text-align:center;background:var(--leaf);border:1px solid var(--line);border-radius:var(--r-md);padding:22px 18px;box-shadow:var(--lift)}
+.rd-lock h2{font:400 26px/1.2 var(--display);color:var(--maroon);margin:0 0 8px;border:0;padding:0}
+html[lang=te] .rd-lock h2,html[lang=ta] .rd-lock h2{font-family:var(--body);font-weight:700;font-size:21px}
+.rd-btn{font:inherit;font-weight:700;padding:12px 22px;border:0;border-radius:12px;background:var(--saffron);color:#fff;cursor:pointer;min-height:48px}
+.rd-btn:disabled{opacity:.6}
+.rd-ad{background:#2e1f18;color:#f6e8cf;border-radius:10px;padding:26px 12px;margin:14px auto 4px;max-width:28em}
+.rd-paid{margin:30px 0 8px;background:var(--maroon);color:#FBF5EA;border-radius:var(--r-md);padding:16px 18px}
+.rd-paid h3{color:#F2A541!important;margin:0 0 6px!important}
+.rd-paid p{margin:0}
+/* life areas: sections that open and close */
+.rd-area{background:#F4FAF4;border:1px solid #DAEDDD;border-left:6px solid var(--gold);border-radius:10px;margin:0 0 8px}
+.rd-area.rd-good{border-left-color:var(--saffron)}
+.rd-area.rd-gentle{border-left-color:#8d7fa8}
+.rd-area.rd-more{border-left-color:var(--maroon)}
+.rd-area summary{cursor:pointer;list-style:none;position:relative;display:grid;gap:4px;padding:12px 44px 12px 14px;min-height:44px}
+.rd-area summary::-webkit-details-marker{display:none}
+.rd-area summary::after{content:"+";position:absolute;right:14px;top:8px;font-size:24px;line-height:1;color:var(--maroon)}
+.rd-area[open] summary::after{content:"−"}
+.rd-area summary:focus-visible{outline:2px solid var(--saffron);outline-offset:2px}
+.rd-atop{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.rd-aname{font-weight:700;color:var(--maroon)}
+.rd-alead{font-size:15px}
+.rd-abody{padding:2px 14px 12px;border-top:1px dashed #ead9b8}
+.rd-abody p{margin:10px 0 0}
+.rd-abody h4{margin:12px 0 0;font-size:15px;color:var(--saffron-t)}
+.rd-abody .rd-week{margin-top:10px}
+.rd-tip{background:#E5F3E7;border-radius:8px;padding:8px 12px}
+.rd-b-good{background:#fde3bf}
+.rd-b-gentle{background:#ebe5f3}
+.rd-gap{height:10px}
+.rd-mini{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:4px}
+.rd-mini li{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dotted #ead9b8;padding:4px 0}
+
+/* days of this week or month that have already passed (16 Dec 2026) */
+.rd-past{opacity:.75;font-style:italic;color:#7d776c}
+.rd-past b,.rd-mini li.rd-past>span:first-child{font-weight:400;text-decoration:line-through;text-decoration-color:#b3ab9b}
+.rd-week li.rd-past{background:#f4f1ea;border-style:dashed;border-left-color:#c2baa9}
+.rd-past .rd-badge{filter:grayscale(1)}
+.rd-pasttag{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:9px;background:#e7e2d7;color:#5f5a50;font-size:.78em;font-style:normal;text-decoration:none}
+/* a town that is not in the list (16 Dec 2026) */
+.sb-form input.rd-bad{border-color:#b33a3a;background:#fff4f2}
+.rd-fieldnote{margin:-6px 0 0;color:#9b2d2d;font-size:.92em;font-weight:600}
+.rd-fieldnote .rd-link{margin:2px 6px 0 0}
+.rd-hint{margin:-8px 0 0;font-size:.88em;color:#6f5a3c}
+/* Two ways in: pick rasi and star, or birth details (22 Dec 2026) */
+.rd-mode{display:flex;gap:4px;background:#F4FAF4;border:1px solid #DAEDDD;border-radius:999px;padding:4px;margin:0 0 14px}
+.rd-mode button{flex:1;font:600 15px/1.2 var(--body);border:0;background:none;color:var(--maroon);border-radius:999px;min-height:44px;padding:6px 10px;cursor:pointer}
+.rd-mode button[aria-selected=true]{background:var(--maroon);color:#FFF4E2}
+.rd-lbl{font-weight:600;color:var(--maroon);margin:4px 0 8px}
+.rd-grid{display:grid;gap:8px;margin:0 0 12px}
+.rd-rasis{grid-template-columns:repeat(3,1fr)}
+.rd-stars{grid-template-columns:1fr}
+@media (min-width:700px){.rd-rasis{grid-template-columns:repeat(6,1fr)}.rd-stars{grid-template-columns:repeat(3,1fr)}}
+.rd-chip{font:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;
+  background:#F4FAF4;border:1px solid #DAEDDD;border-radius:12px;padding:8px 6px;min-height:52px;cursor:pointer;color:var(--ink,#2b1d16)}
+.rd-chip b{font-weight:600;font-size:15px;color:var(--maroon)}
+.rd-chip small{font-size:12px;color:var(--muted)}
+.rd-chip:hover{border-color:#9fcaa6}
+.rd-chip[aria-pressed=true]{background:var(--maroon);border-color:var(--maroon)}
+.rd-chip[aria-pressed=true] b,.rd-chip[aria-pressed=true] small{color:#FFF4E2}
+.rd-chip:focus-visible,.rd-mode button:focus-visible{outline:2px solid var(--saffron);outline-offset:2px}
+/* Today / week / month tabs on the Your Day page: green, week and month marked "coming soon" (22 Dec 2026) */
+.rd-tabs{background:#F4FAF4;border-color:#DAEDDD}
+.rd-tabs button{color:var(--maroon);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:6px 4px;line-height:1.15}
+.rd-tabs button[aria-selected=true]{background:var(--maroon);color:#FFF4E2}
+.rd-soon{font-size:11px;font-weight:600;color:#8a6d3b}
+.rd-tabs button[aria-selected=true] .rd-soon{color:#e8f3ea}
+.rd-comingsoon{text-align:center;background:#F4FAF4;border:1px dashed #9fcaa6;border-radius:var(--r-md);padding:26px 18px}
+#rd-panel .rd-comingsoon h2{font:400 24px/1.25 var(--display);color:var(--maroon);margin:0 0 8px;border:0;padding:0}
+html:not([lang=en]) #rd-panel .rd-comingsoon h2{font-family:inherit;font-weight:600}   /* Marcellus has no Telugu/Tamil/Hindi letters (Bug Slayer, 22 Dec) */
+.rd-comingsoon p{margin:0 0 16px;color:var(--muted)}
+.rd-comingsoon .rd-btn{background:var(--maroon)}

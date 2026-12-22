@@ -291,7 +291,7 @@
     const L = N.LABEL[lang], t = UI[lang];
     $("h-good").textContent = L.good;
     $("h-avoid").textContent = (lang === "ta" || lang === "hi") ? L.avoid : (lang === "te" ? "వర్జించవలసిన సమయాలు" : "Times to avoid");
-    const li = o => `<li><span>${o.k}</span><span>${span(o.w)}</span></li>`;
+    const li = o => `<li data-id="${o.id || ""}"><span>${o.k}</span><span>${span(o.w)}</span></li>`;
     $("l-good").innerHTML = W.good.map(li).join("") || `<li><span>–</span><span></span></li>`;
     $("l-avoid").innerHTML = W.avoid.slice().sort((a, b) => a.w[0] - b.w[0]).map(li).join("");
     const d = new Date(D.d + "T00:00:00Z"), wd = N.VAARA[lang][D.w], mo = N.GREG_MONTH[lang][d.getUTCMonth()];
@@ -350,22 +350,22 @@
     best: "Best time today", nextAvoid2: (k, w) => `Next: ${k} ${w}, avoid starting new work`, nowAt: m => `Now ${m}`, skyLine: (s, m) => `Today's sky: Sun in ${s}, Moon in ${m}`,
     calSub: "Telugu, Tamil, Hindi, English · print at home", sbTitle: "Find your star birthday", sbSub: "Your nakshatra birthday in 2027",
     cardTitle: "Get today's card every morning", cardSub: "Free, on the app you already use", nUsa: "USA", nBaby: "Baby names", nDates: "Ekadashi & Eclipses",
-    nav: { today: "Today", city: "Find your city", festivals: "Festivals", calendar: "Calendar 2027", star: "Star birthday", stotrams: "Stotrams", usa: "USA", baby: "Baby names", dates: "Ekadashi & Eclipses", guide: "Panchangam Guide" } });
+    nav: { today: "Today", readings: "Your Day", rasi: "Rasi", city: "Find your city", festivals: "Festivals", calendar: "Calendar 2027", star: "Star birthday", stotrams: "Stotrams", usa: "USA", baby: "Baby names", dates: "Ekadashi & Eclipses", guide: "Panchangam Guide" } });
   Object.assign(UI.te, { chFor: r => `ఈ రోజు ${r} రాశి వారికి`, heroTitle: c => `${c} – నేటి పంచాంగం`, seeTimes: "నేటి అన్ని సమయాలు", daySun: "మీ రోజు, సూర్యోదయం నుండి సూర్యాస్తమయం వరకు",
     best: "నేటి శుభ సమయం", nextAvoid2: (k, w) => `తదుపరి: ${k} ${w}, కొత్త పనులు మొదలుపెట్టకండి`, nowAt: m => `ఇప్పుడు ${m}`, skyLine: (s, m) => `నేటి ఆకాశం: సూర్యుడు ${s} రాశిలో, చంద్రుడు ${m} రాశిలో`,
     calSub: "తెలుగు, తమిళం, హిందీ, ఇంగ్లీష్ · ఇంట్లో ప్రింట్ చేసుకోండి", sbTitle: "మీ నక్షత్ర పుట్టినరోజు", sbSub: "2027 లో మీ నక్షత్రం వచ్చే రోజు",
     cardTitle: "ప్రతి ఉదయం నేటి కార్డు పొందండి", cardSub: "ఉచితంగా, మీరు వాడే యాప్‌లోనే", nUsa: "USA", nBaby: "పిల్లల పేర్లు", nDates: "ఏకాదశి & గ్రహణాలు",
-    nav: { today: "నేడు", city: "మీ ఊరు", festivals: "పండుగలు", calendar: "2027 క్యాలెండర్", star: "నక్షత్ర పుట్టినరోజు", stotrams: "స్తోత్రాలు", usa: "USA", baby: "పిల్లల పేర్లు", dates: "ఏకాదశి & గ్రహణాలు", guide: "పంచాంగ గైడ్" } });
+    nav: { today: "నేడు", readings: "మీ రోజు", rasi: "రాశులు", city: "మీ ఊరు", festivals: "పండుగలు", calendar: "2027 క్యాలెండర్", star: "నక్షత్ర పుట్టినరోజు", stotrams: "స్తోత్రాలు", usa: "USA", baby: "పిల్లల పేర్లు", dates: "ఏకాదశి & గ్రహణాలు", guide: "పంచాంగ గైడ్" } });
   Object.assign(UI.ta, { chFor: r => `இன்று ${r} ராசிக்காரர்களுக்கு`, heroTitle: c => `${c} – இன்றைய பஞ்சாங்கம்`, seeTimes: "இன்றைய எல்லா நேரங்களும்", daySun: "உங்கள் நாள், சூரிய உதயம் முதல் அஸ்தமனம் வரை",
     best: "இன்றைய நல்ல நேரம்", nextAvoid2: (k, w) => `அடுத்து: ${k} ${w}, புதிய வேலை தொடங்க வேண்டாம்`, nowAt: m => `இப்போது ${m}`, skyLine: (s, m) => `இன்றைய வானம்: சூரியன் ${s} ராசியில், சந்திரன் ${m} ராசியில்`,
     calSub: "தமிழ், தெலுங்கு, இந்தி, ஆங்கிலம் · வீட்டிலேயே பிரிண்ட் செய்யலாம்", sbTitle: "உங்கள் நட்சத்திரப் பிறந்தநாள்", sbSub: "2027-இல் உங்கள் நட்சத்திர நாள்",
     cardTitle: "ஒவ்வொரு காலையும் இன்றைய கார்டு", cardSub: "இலவசம், நீங்கள் பயன்படுத்தும் ஆப்பிலேயே", nUsa: "USA", nBaby: "குழந்தைப் பெயர்கள்", nDates: "ஏகாதசி & கிரகணங்கள்",
-    nav: { today: "இன்று", city: "உங்கள் ஊர்", festivals: "பண்டிகைகள்", calendar: "2027 காலண்டர்", star: "நட்சத்திரப் பிறந்தநாள்", stotrams: "ஸ்தோத்திரங்கள்", usa: "USA", baby: "குழந்தைப் பெயர்கள்", dates: "ஏகாதசி & கிரகணங்கள்", guide: "பஞ்சாங்க வழிகாட்டி" } });
+    nav: { today: "இன்று", readings: "உங்கள் நாள்", rasi: "ராசிகள்", city: "உங்கள் ஊர்", festivals: "பண்டிகைகள்", calendar: "2027 காலண்டர்", star: "நட்சத்திரப் பிறந்தநாள்", stotrams: "ஸ்தோத்திரங்கள்", usa: "USA", baby: "குழந்தைப் பெயர்கள்", dates: "ஏகாதசி & கிரகணங்கள்", guide: "பஞ்சாங்க வழிகாட்டி" } });
   Object.assign(UI.hi, { chFor: r => `आज ${r} राशि वालों के लिए`, heroTitle: c => `${c} – आज का पंचांग`, seeTimes: "आज के सभी समय", daySun: "आपका दिन, सूर्योदय से सूर्यास्त तक",
     best: "आज का शुभ समय", nextAvoid2: (k, w) => `अगला: ${k} ${w}, नया काम शुरू न करें`, nowAt: m => `अभी ${m}`, skyLine: (s, m) => `आज का आकाश: सूर्य ${s} राशि में, चंद्रमा ${m} राशि में`,
     calSub: "हिंदी, तेलुगु, तमिल, अंग्रेज़ी · घर पर प्रिंट करें", sbTitle: "अपना नक्षत्र जन्मदिन जानें", sbSub: "2027 में आपके नक्षत्र का दिन",
     cardTitle: "हर सुबह आज का कार्ड पाएं", cardSub: "मुफ़्त, उसी ऐप पर जो आप चलाते हैं", nUsa: "USA", nBaby: "बच्चों के नाम", nDates: "एकादशी और ग्रहण",
-    nav: { today: "आज", city: "अपना शहर", festivals: "त्योहार", calendar: "कैलेंडर 2027", star: "नक्षत्र जन्मदिन", stotrams: "स्तोत्र", usa: "USA", baby: "बच्चों के नाम", dates: "एकादशी और ग्रहण", guide: "पंचांग गाइड" } });
+    nav: { today: "आज", readings: "आपका दिन", rasi: "राशियाँ", city: "अपना शहर", festivals: "त्योहार", calendar: "कैलेंडर 2027", star: "नक्षत्र जन्मदिन", stotrams: "स्तोत्र", usa: "USA", baby: "बच्चों के नाम", dates: "एकादशी और ग्रहण", guide: "पंचांग गाइड" } });
 
   // ---- Date picker (founder, 13 Dec): any day the data covers; words for a day that is not today ----
   const DAYW = {
@@ -413,15 +413,19 @@
 
   // per-language addresses for the top menu (a section without its own language page uses the English one)
   const NAVP = {
-    today: { en: "/", te: "/te/", ta: "/ta/", hi: "/hi/" }, city: { en: "/city/", te: "/te/city/", ta: "/ta/city/", hi: "/hi/city/" },
+    today: { en: "/", te: "/te/", ta: "/ta/", hi: "/hi/" }, readings: { en: "/readings/", te: "/te/readings/", ta: "/ta/readings/", hi: "/hi/readings/" }, rasi: { en: "/rasi/", te: "/te/rasi/", ta: "/ta/rasi/", hi: "/hi/rasi/" }, city: { en: "/city/", te: "/te/city/", ta: "/ta/city/", hi: "/hi/city/" },
     festivals: { en: "/festivals/", te: "/te/festivals/", ta: "/ta/festivals/", hi: "/hi/festivals/" }, calendar: { en: "/calendar/", te: "/te/calendar/", ta: "/ta/calendar/", hi: "/hi/calendar/" },
     star: { en: "/star-birthday/", te: "/te/star-birthday/", ta: "/ta/star-birthday/", hi: "/hi/star-birthday/" }, stotrams: { en: "/stotrams/", te: "/te/stotrams/", ta: "/ta/stotrams/", hi: "/hi/stotrams/" },
     usa: { en: "/usa/", te: "/te/usa/", ta: "/ta/usa/", hi: "/hi/usa/" }, baby: { en: "/baby-names/", te: "/te/baby-names/", ta: "/ta/baby-names/", hi: "/hi/baby-names/" },
     dates: { en: "/dates/", te: "/te/dates/", ta: "/ta/dates/", hi: "/hi/dates/" }, guide: { en: "/meanings/" },
   };
+  // the grouped top menu (22 Dec 2026): labels and links in the page's language (same as site_tabs.py NAV)
+  const NAV2 = {"en": {"g_today": "Today", "today": "Today's panchangam", "city": "Find your city", "usa": "USA panchangam", "guide": "Panchangam Guide", "readings": "Your Day", "g_fest": "Festivals", "festivals": "Festivals 2027", "ekadashi": "Ekadashi dates", "eclipses": "Eclipses", "stotrams": "Stotrams", "calendar": "Calendar 2027", "g_rasi": "Rasi & Stars", "rasi": "12 Rasis", "nakshatra": "27 Nakshatras", "star": "Star birthday", "chandra": "Chandrashtamam", "baby": "Baby names"}, "te": {"g_today": "నేడు", "today": "నేటి పంచాంగం", "city": "మీ ఊరు", "usa": "USA పంచాంగం", "guide": "పంచాంగ గైడ్", "readings": "మీ రోజు", "g_fest": "పండుగలు", "festivals": "2027 పండుగలు", "ekadashi": "ఏకాదశి తేదీలు", "eclipses": "గ్రహణాలు", "stotrams": "స్తోత్రాలు", "calendar": "2027 క్యాలెండర్", "g_rasi": "రాశులు & నక్షత్రాలు", "rasi": "12 రాశులు", "nakshatra": "27 నక్షత్రాలు", "star": "నక్షత్ర పుట్టినరోజు", "chandra": "చంద్రాష్టమం", "baby": "పిల్లల పేర్లు"}, "ta": {"g_today": "இன்று", "today": "இன்றைய பஞ்சாங்கம்", "city": "உங்கள் ஊர்", "usa": "USA பஞ்சாங்கம்", "guide": "பஞ்சாங்க வழிகாட்டி", "readings": "உங்கள் நாள்", "g_fest": "பண்டிகைகள்", "festivals": "2027 பண்டிகைகள்", "ekadashi": "ஏகாதசி தேதிகள்", "eclipses": "கிரகணங்கள்", "stotrams": "ஸ்தோத்திரங்கள்", "calendar": "2027 காலண்டர்", "g_rasi": "ராசிகள் & நட்சத்திரங்கள்", "rasi": "12 ராசிகள்", "nakshatra": "27 நட்சத்திரங்கள்", "star": "நட்சத்திரப் பிறந்தநாள்", "chandra": "சந்திராஷ்டமம்", "baby": "குழந்தைப் பெயர்கள்"}, "hi": {"g_today": "आज", "today": "आज का पंचांग", "city": "अपना शहर", "usa": "USA पंचांग", "guide": "पंचांग गाइड", "readings": "आपका दिन", "g_fest": "त्योहार", "festivals": "त्योहार 2027", "ekadashi": "एकादशी तिथियाँ", "eclipses": "ग्रहण", "stotrams": "स्तोत्र", "calendar": "कैलेंडर 2027", "g_rasi": "राशि और नक्षत्र", "rasi": "12 राशियाँ", "nakshatra": "27 नक्षत्र", "star": "नक्षत्र जन्मदिन", "chandra": "चंद्राष्टम", "baby": "बच्चों के नाम"}};
+  const NAV2H = {"en": {"today": "/", "city": "/city/", "usa": "/usa/", "guide": "/meanings/", "readings": "/readings/", "festivals": "/festivals/", "ekadashi": "/ekadashi/2027/", "eclipses": "/eclipses/", "stotrams": "/stotrams/", "calendar": "/calendar/", "rasi": "/rasi/", "nakshatra": "/nakshatra/", "star": "/star-birthday/", "chandra": "/chandrashtamam/", "baby": "/baby-names/"}, "te": {"today": "/te/", "city": "/te/city/", "usa": "/te/usa/", "guide": "/meanings/", "readings": "/te/readings/", "festivals": "/te/festivals/", "ekadashi": "/te/ekadashi/2027/", "eclipses": "/te/eclipses/", "stotrams": "/te/stotrams/", "calendar": "/te/calendar/", "rasi": "/te/rasi/", "nakshatra": "/te/nakshatra/", "star": "/te/star-birthday/", "chandra": "/chandrashtamam/", "baby": "/te/baby-names/"}, "ta": {"today": "/ta/", "city": "/ta/city/", "usa": "/ta/usa/", "guide": "/meanings/", "readings": "/ta/readings/", "festivals": "/ta/festivals/", "ekadashi": "/ta/ekadashi/2027/", "eclipses": "/ta/eclipses/", "stotrams": "/ta/stotrams/", "calendar": "/ta/calendar/", "rasi": "/ta/rasi/", "nakshatra": "/ta/nakshatra/", "star": "/ta/star-birthday/", "chandra": "/ta/chandrashtamam/", "baby": "/ta/baby-names/"}, "hi": {"today": "/hi/", "city": "/hi/city/", "usa": "/hi/usa/", "guide": "/meanings/", "readings": "/hi/readings/", "festivals": "/hi/festivals/", "ekadashi": "/hi/ekadashi/2027/", "eclipses": "/hi/eclipses/", "stotrams": "/hi/stotrams/", "calendar": "/hi/calendar/", "rasi": "/hi/rasi/", "nakshatra": "/hi/nakshatra/", "star": "/hi/star-birthday/", "chandra": "/chandrashtamam/", "baby": "/hi/baby-names/"}}, NAV2G = {"g_today": "today", "g_fest": "festivals", "g_rasi": "rasi"};
   function navV2() {
-    const t = UI[lang];
-    document.querySelectorAll("#v2-nav a[data-n]").forEach(a => { const k = a.dataset.n; a.textContent = t.nav[k]; a.href = NAVP[k][lang] || NAVP[k].en; });
+    const L = NAV2[lang] || NAV2.en, H = NAV2H[lang] || NAV2H.en;
+    document.querySelectorAll("#v2-nav a[data-n]").forEach(a => { const k = a.dataset.n; if (L[k]) a.textContent = L[k]; if (H[k]) a.href = H[k]; });
+    document.querySelectorAll("#v2-nav a[data-g]").forEach(a => { const g = a.dataset.g; if (a.firstChild && L[g]) a.firstChild.nodeValue = L[g]; if (H[NAV2G[g]]) a.href = H[NAV2G[g]]; });
     const h = $("home-link"); if (h) h.href = NAVP.today[lang];
   }
 
