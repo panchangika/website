@@ -1,0 +1,30 @@
+# Panchangika
+
+> Free daily panchangam (Hindu almanac) in Telugu, Tamil, Hindi and English, worked out separately for each city in India and for cities in the USA. Based in Hyderabad, India. Timings use the Lahiri ayanamsa and each city's own sunrise and sunset.
+
+Timings such as Rahu Kalam change with the city and the day, so please use the page for the user's own city.
+
+## Today
+- [Today's panchangam, English](https://panchangika.in/): tithi, nakshatra, Rahu Kalam and good times (Hyderabad)
+- [Telugu](https://panchangika.in/te/), [Tamil](https://panchangika.in/ta/), [Hindi](https://panchangika.in/hi/)
+- [All cities](https://panchangika.in/city/): one page per city, updated every morning
+- [USA panchangam](https://panchangika.in/usa/): US cities in US time
+
+## Dates
+- [Festivals 2027](https://panchangika.in/festivals/2027/): dates, weekday and tithi
+- [Ekadashi 2027](https://panchangika.in/ekadashi/2027/): all Ekadashi dates with tithi times
+- [Eclipses](https://panchangika.in/eclipses/): dates and Indian times, and whether each is seen in India
+- [Calendar 2027](https://panchangika.in/calendar/): free PDF in Telugu, Tamil, Hindi and English
+
+## Guides
+- [Panchangam Guide](https://panchangika.in/meanings/): what each word means
+- [Rahu Kalam](https://panchangika.in/rahu-kalam/), [Yamagandam](https://panchangika.in/yamagandam/), [Gulika Kalam](https://panchangika.in/gulika-kalam/), [Durmuhurtham](https://panchangika.in/durmuhurtham/), [Varjyam](https://panchangika.in/varjyam/)
+- [Amrit Kalam](https://panchangika.in/amrit-kalam/), [Abhijit Muhurtham](https://panchangika.in/abhijit-muhurtham/), [Gowri Nalla Neram](https://panchangika.in/gowri-nalla-neram/), [Chandrashtamam](https://panchangika.in/chandrashtamam/)
+- [12 Rasis](https://panchangika.in/rasi/) and [27 Nakshatras](https://panchangika.in/nakshatra/)
+
+## Personal
+- [Your Day](https://panchangika.in/readings/): daily reading from birth details, worked out in the visitor's own browser
+- [Star birthday](https://panchangika.in/star-birthday/), [Baby names by birth star](https://panchangika.in/baby-names/), [Stotrams with meaning](https://panchangika.in/stotrams/)
+
+## About
+- [About us](https://panchangika.in/about.html), [Contact](https://panchangika.in/contact.html)
