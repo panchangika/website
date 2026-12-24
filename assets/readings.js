@@ -269,8 +269,11 @@
     // times
     const K = D.kalam;
     h += `<h3>${esc(fill(T.times, { town: NOW.label }))}</h3><ul class="rd-times">`;
-    h += K.abhijit ? `<li class="rd-good"><span>${esc(N.LABEL[lang].abhijit || { ta: "அபிஜித் முகூர்த்தம்" }[lang] || "Abhijit Muhurtham")}</span><b>${esc(span(K.abhijit[0], K.abhijit[1], z))}</b><small>${esc(T.good)}</small></li>`
-                   : `<li class="rd-good"><span>${esc(T.noAbhijit)}</span></li>`;
+    // one good time that is clear of Rahu Kalam, Yamagandam, Gulika, Durmuhurtham and Varjyam (24 Dec 2026)
+    const G = C.clearTime ? C.clearTime(D) : null;   // null only if the phone still keeps the older readings-core.js
+    if (G) h += `<li class="rd-good"><span>${esc(G.kind === "abhijit" ? (N.LABEL[lang].abhijit || { ta: "அபிஜித் முகூர்த்தம்" }[lang] || "Abhijit Muhurtham") : T.good)}</span><b>${esc(span(G.from, G.to, z))}</b><small>${esc({
+      en: "Clear of Rahu Kalam and other times to avoid", te: "రాహుకాలం, యమగండం, వర్జ్యం లేని సమయం",
+      ta: "ராகு காலம், எமகண்டம் இல்லாத நேரம்", hi: "राहु काल, यमगंड और वर्ज्य से मुक्त समय" }[lang])}</small></li>`;
     [["rahu", K.rahu], ["yama", K.yama]].forEach(([k, v]) => {
       h += `<li class="rd-keep"><span>${esc(N.LABEL[lang][k])}</span><b>${esc(span(v[0], v[1], z))}</b><small>${esc(T.keep)}</small></li>`;
     });

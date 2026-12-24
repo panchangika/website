@@ -169,6 +169,40 @@
   }
   const tithiAngle = jd => mod(moonLon(jd) - sunLon(jd), 360);
 
+  // ------------------------------------------------------------ one good time that is really clear (24 Dec 2026)
+  // Never inside Rahu Kalam, Yamagandam, Gulika, Durmuhurtham or Varjyam. Same tables as the engine (panchang/tables.py).
+  const DURMU = [[14], [9, 12], [4, "N7"], [8], [6, 12], [4, 9], [1, 2]], VARJ = [[50], [24], [30], [40], [14], [21], [30], [20], [32], [30], [20], [18], [21], [20], [14], [14], [10], [14], [20, 56], [24], [20], [10], [10], [18], [16], [24], [30]],
+        GOWRI = [[0, 1, 2, 3, 4, 5, 6, 7], [1, 7, 2, 3, 4, 5, 6, 0], [2, 3, 4, 5, 6, 0, 7, 1], [3, 4, 5, 6, 7, 0, 1, 2], [4, 5, 6, 0, 1, 7, 2, 3], [5, 6, 0, 7, 1, 2, 3, 4], [6, 0, 7, 1, 2, 3, 4, 5]], GOWRI_GOOD = new Set([0, 1, 3, 4, 5]), CLEAR_MIN = 30 / 1440;
+  function avoidTimes(D) {
+    const mu = (D.ss - D.sr) / 15, nmu = (D.nsr - D.ss) / 15, k = kalams(D);
+    const out = [["rahu", ...k.rahu], ["yama", ...k.yama], ["gulika", ...k.gulika]];
+    DURMU[D.w].forEach(q => out.push(typeof q === "string" ? ["durmuhurtham", D.ss + (+q.slice(1) - 1) * nmu, D.ss + +q.slice(1) * nmu]
+                                                            : ["durmuhurtham", D.sr + (q - 1) * mu, D.sr + q * mu]));
+    // the star running two days before sunrise, then every star till the next sunrise
+    let e = nextChange(moonLon, D.sr - 1.4, NAK, 1.3);
+    while (e && e < D.nsr) {
+      const n = Math.floor(moonLon(e + 1e-4) / NAK), z = nextChange(moonLon, e + 1e-4, NAK, 1.4); if (!z) break;
+      VARJ[n].forEach(g => { const a = e + g / 60 * (z - e), b = a + 4 / 60 * (z - e); if (b > D.sr && a < D.nsr) out.push(["varjyam", a, b]); });
+      e = z;
+    }
+    return out;
+  }
+  function clearTime(D) {
+    const bad = avoidTimes(D), abh = kalams(D).abhijit, p8 = (D.ss - D.sr) / 8;
+    const cut = (a, b) => bad.reduce((L, [, x, y]) => L.flatMap(([s, t]) => (y <= s || x >= t ? [[s, t]] : [[s, x], [y, t]].filter(q => q[1] - q[0] > 1 / 1440))), [[a, b]]);
+    if (abh && cut(...abh).length === 1 && cut(...abh)[0][1] - cut(...abh)[0][0] > abh[1] - abh[0] - 1 / 1440) return { from: abh[0], to: abh[1], kind: "abhijit" };
+    const span_ = [];
+    GOWRI[D.w].forEach((g, i) => { if (!GOWRI_GOOD.has(g)) return; const a = D.sr + i * p8, l = span_[span_.length - 1];
+      if (l && Math.abs(l[1] - a) < 1e-6) l[1] = a + p8; else span_.push([a, a + p8]); });
+    const best = L => L.sort((x, y) => (y[1] - y[0]) - (x[1] - x[0]) || x[0] - y[0])[0];
+    // people read this in the morning: first look from two hours after sunrise, then the whole day
+    const late = D.sr + 2 / 24, all = span_.flatMap(q => cut(...q));
+    const L = all.map(q => [Math.max(q[0], late), q[1]]).filter(q => q[1] - q[0] >= CLEAR_MIN).sort((x, y) => x[0] - y[0]);
+    let b = L.find(q => q[1] - q[0] >= 45 / 1440) || best(L) || best(all), kind = "gowri";   // the first stretch of 45 minutes or more
+    if (!b || b[1] - b[0] < CLEAR_MIN) { b = best(cut(D.sr, D.ss)); kind = "clear"; }
+    return { from: b[0], to: b[1], kind };
+  }
+
   // ------------------------------------------------------------ the birth chart
   // b = {y, m, d, hh, mi, timeKnown, zone, lat, lon}
   async function natal(b) {
@@ -330,7 +364,7 @@
   }
 
   const API = { setBase: b => { base = b; }, setFetch: f => { fetchJSON = f; }, load, loadDays, loadTransits,
-    localToJD, local, isoOf, addDays, sunDay, kalams, at, natal, withMoon, vimshottari, dashaAt, day, days, slow,
+    localToJD, local, isoOf, addDays, sunDay, kalams, avoidTimes, clearTime, at, natal, withMoon, vimshottari, dashaAt, day, days, slow,
     changesBetween, grahaRasi, nextSankranti, AREAS, levelOf, period, areaBig, moonSpans, moonLon, sunLon, lagnaLon, house, taraOf,
     RASI_LORD, VARA_LORD, DASHA_ORDER, FIRST_YEAR, LAST_YEAR, NAK };
   root.ReadingsCore = API;
