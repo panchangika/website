@@ -114,3 +114,13 @@ html[lang=te] .rd-lock h2,html[lang=ta] .rd-lock h2{font-family:var(--body);font
 html:not([lang=en]) #rd-panel .rd-comingsoon h2{font-family:inherit;font-weight:600}   /* Marcellus has no Telugu/Tamil/Hindi letters (Bug Slayer, 22 Dec) */
 .rd-comingsoon p{margin:0 0 16px;color:var(--muted)}
 .rd-comingsoon .rd-btn{background:var(--maroon)}
+/* 25 Dec 2026: every life area has its own light colour (founder's choice, option 1, with green for Health) */
+.rd-small+.rd-area{background:#FDEEDD}
+.rd-small+.rd-area+.rd-area{background:#EAF2FA}
+.rd-small+.rd-area+.rd-area+.rd-area{background:#FFF4CF}
+.rd-small+.rd-area+.rd-area+.rd-area+.rd-area{background:#E7F3E2}
+.rd-small+.rd-area+.rd-area+.rd-area+.rd-area+.rd-area{background:#FCE9EC}
+.rd-area.rd-more{background:#F6EBDD}
+.rd-area summary .rd-badge{background:#fffdf8;border:1px solid #e2cfa6}
+.rd-abody{border-top-color:#d8bf8d}
+.rd-area .rd-tip{background:rgba(255,253,248,.75)}
