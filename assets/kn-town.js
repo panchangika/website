@@ -1,7 +1,7 @@
 (function(){
   const $=i=>document.getElementById(i), lang="kn", DATA=window.PKN.data, TOWN=window.PKN.town, X={"vaara":["ಭಾನುವಾರ","ಸೋಮವಾರ","ಮಂಗಳವಾರ","ಬುಧವಾರ","ಗುರುವಾರ","ಶುಕ್ರವಾರ","ಶನಿವಾರ"],"greg":["ಜನವರಿ","ಫೆಬ್ರವರಿ","ಮಾರ್ಚ್","ಏಪ್ರಿಲ್","ಮೇ","ಜೂನ್","ಜುಲೈ","ಆಗಸ್ಟ್","ಸೆಪ್ಟೆಂಬರ್","ಅಕ್ಟೋಬರ್","ನವೆಂಬರ್","ಡಿಸೆಂಬರ್"],"nak":["ಅಶ್ವಿನಿ","ಭರಣಿ","ಕೃತ್ತಿಕಾ","ರೋಹಿಣಿ","ಮೃಗಶಿರ","ಆರಿದ್ರಾ","ಪುನರ್ವಸು","ಪುಷ್ಯ","ಆಶ್ಲೇಷ","ಮಖಾ","ಪೂರ್ವ ಫಲ್ಗುಣಿ","ಉತ್ತರ ಫಲ್ಗುಣಿ","ಹಸ್ತ","ಚಿತ್ರಾ","ಸ್ವಾತಿ","ವಿಶಾಖಾ","ಅನುರಾಧಾ","ಜ್ಯೇಷ್ಠಾ","ಮೂಲಾ","ಪೂರ್ವಾಷಾಢ","ಉತ್ತರಾಷಾಢ","ಶ್ರವಣ","ಧನಿಷ್ಠಾ","ಶತಭಿಷಾ","ಪೂರ್ವಭಾದ್ರ","ಉತ್ತರಾಭಾದ್ರ","ರೇವತಿ"],"yoga":["ವಿಷ್ಕಂಭ","ಪ್ರೀತಿ","ಆಯುಷ್ಮಾನ್","ಸೌಭಾಗ್ಯ","ಶೋಭನ","ಅತಿಗಂಡ","ಸುಕರ್ಮ","ಧೃತಿ","ಶೂಲ","ಗಂಡ","ವೃದ್ಧಿ","ಧ್ರುವ","ವ್ಯಾಘಾತ","ಹರ್ಷಣ","ವಜ್ರ","ಸಿದ್ಧಿ","ವ್ಯತೀಪಾತ","ವರಿಯಾನ್","ಪರಿಘ","ಶಿವ","ಸಿದ್ಧ","ಸಾಧ್ಯ","ಶುಭ","ಶುಕ್ಲ","ಬ್ರಹ್ಮ","ಐಂದ್ರ","ವೈಧೃತಿ"],"masa":["ಚೈತ್ರ","ವೈಶಾಖ","ಜ್ಯೇಷ್ಠ","ಆಷಾಢ","ಶ್ರಾವಣ","ಭಾದ್ರಪದ","ಆಶ್ವಯುಜ","ಕಾರ್ತಿಕ","ಮಾರ್ಗಶಿರ","ಪುಷ್ಯ","ಮಾಘ","ಫಾಲ್ಗುಣ"],"tithi":["ಪಾಡ್ಯ","ಬಿದಿಗೆ","ತದಿಗೆ","ಚೌತಿ","ಪಂಚಮಿ","ಷಷ್ಠಿ","ಸಪ್ತಮಿ","ಅಷ್ಟಮಿ","ನವಮಿ","ದಶಮಿ","ಏಕಾದಶಿ","ದ್ವಾದಶಿ","ತ್ರಯೋದಶಿ","ಚತುರ್ದಶಿ"],"kar":["ಬವ","ಬಾಲವ","ಕೌಲವ","ತೈತಿಲ","ಗರಜ","ವಣಿಜ","ವಿಷ್ಟಿ","ಶಕುನಿ","ಚತುಷ್ಪಾದ","ನಾಗವಾನ್","ಕಿಂಸ್ತುಘ್ನ"],"paksha":["ಶುಕ್ಲ ಪಕ್ಷ","ಕೃಷ್ಣ ಪಕ್ಷ"],"purnima":"ಹುಣ್ಣಿಮೆ","amavasya":"ಅಮಾವಾಸ್ಯೆ","today":"ಇಂದಿನ ಪಂಚಾಂಗ","panchanga":"ಪಂಚಾಂಗ","tomorrow":"ನಾಳೆ","L":{"tithi":"ತಿಥಿ","nakshatra":"ನಕ್ಷತ್ರ","yoga":"ಯೋಗ","karana":"ಕರಣ","rahu":"ರಾಹು ಕಾಲ","yama":"ಯಮಗಂಡ","gulika":"ಗುಳಿಕ ಕಾಲ","abhijit":"ಅಭಿಜಿತ್ ಮುಹೂರ್ತ","amrita":"ಅಮೃತ ಕಾಲ","durmuhurtham":"ದುರ್ಮುಹೂರ್ತ","varjyam":"ವರ್ಜ್ಯ","sunrise":"ಸೂರ್ಯೋದಯ","sunset":"ಸೂರ್ಯಾಸ್ತ","good":"ಶುಭ ಸಮಯ","avoid":"ಅಶುಭ ಸಮಯಗಳು","until":"ವರೆಗೆ","then":"","join":"panchangika.in/kn","samvatsara":"","masa":"ಮಾಸ"}};
-  const N={VAARA:{kn:X.vaara},GREG_MONTH:{kn:X.greg},NAKSHATRA:{kn:X.nak},RASI:{kn:Array(12).fill("")},LABEL:{kn:X.L}};
-  const UI={kn:{skyLine:()=>"",nowAt:m=>m}};
+  const N={VAARA:{kn:X.vaara},GREG_MONTH:{kn:X.greg},NAKSHATRA:{kn:X.nak},RASI:{kn:["ಮೇಷ","ವೃಷಭ","ಮಿಥುನ","ಕರ್ಕಾಟಕ","ಸಿಂಹ","ಕನ್ಯಾ","ತುಲಾ","ವೃಶ್ಚಿಕ","ಧನು","ಮಕರ","ಕುಂಭ","ಮೀನ"]},LABEL:{kn:X.L}};
+  const UI={kn:{skyLine:(s,m)=>(off?"ನಾಳೆಯ":"ಇಂದಿನ")+" ಆಕಾಶ: ಸೂರ್ಯ "+s+" ರಾಶಿಯಲ್ಲಿ, ಚಂದ್ರ "+m+" ರಾಶಿಯಲ್ಲಿ",nowAt:m=>"ಈಗ "+m}};
   const TM=" ("+X.tomorrow+")";
   function fmt(m){const nx=m>=1440,q=((m%1440)+1440)%1440,h=Math.floor(q/60);return((h%12)||12)+":"+String(q%60).padStart(2,"0")+"\u00a0"+(h<12?"AM":"PM")+(nx?TM:"");}
   const span=w=>(w[0]>=1440&&w[1]>=1440?fmt(w[0]-1440):fmt(w[0]))+" – "+fmt(w[1]);
@@ -132,6 +132,24 @@
   const FIX=window.PKN.fix;let town=FIX||"bengaluru",off=0,cur=null;
   if(!FIX){try{const s=localStorage.getItem("pk-kn-town");if(TOWN[s])town=s}catch(e){}
   const q=new URLSearchParams(location.search).get("t");if(q&&TOWN[q])town=q;}
+  function kpStatus(D,W,now,off){
+    const box=$("kp-now");if(!box)return;box.hidden=!!off;if(off)return;
+    const el=$("status"),nx=$("status-next"),inW=a=>a.find(o=>now>=o.w[0]&&now<o.w[1]);
+    const bad=inW(W.avoid),good=inW(W.good),nxt=W.avoid.filter(o=>o.w[0]>now&&o.w[0]<D.ss)[0];
+    let h;el.className="status";
+    if(now<D.sr)h="ಸೂರ್ಯೋದಯಕ್ಕೆ ಮೊದಲು · ಸೂರ್ಯೋದಯ "+fmt(D.sr);
+    else if(bad)h="<b>"+bad.k+"</b> "+fmt(bad.w[1])+" ವರೆಗೆ";
+    else if(good){el.classList.add("good");h="ಶುಭ ಸಮಯ: <b>"+good.k+"</b> "+fmt(good.w[1])+" ವರೆಗೆ";}
+    else if(now>D.ss)h="ಸೂರ್ಯಾಸ್ತದ ನಂತರ";
+    else h="ಸದ್ಯಕ್ಕೆ ಯಾವುದೇ ಅಶುಭ ಸಮಯವಿಲ್ಲ";
+    el.innerHTML="ಈಗ "+fmt(now)+" · "+h;
+    nx.textContent=(nxt&&now<D.ss)?"ಮುಂದೆ: "+nxt.k+" "+span(nxt.w)+", ಹೊಸ ಕೆಲಸ ಆರಂಭಿಸಬೇಡಿ":"";
+  }
+  function kpPill(){
+    const p=document.querySelector("#chart .dc-now i");if(!p)return;const r=p.getBoundingClientRect();
+    document.querySelectorAll("#chart .dc-hours span").forEach(s=>{const b=s.getBoundingClientRect();
+      if(b.left<r.right+3&&b.right>r.left-3&&b.top<r.bottom+2&&b.bottom>r.top-2)s.style.visibility="hidden";});
+  }
   function draw(){
     const t=ist(),iso=new Date(Date.parse(t.iso+"T00:00:00Z")+off*864e5).toISOString().slice(0,10),D=DATA[town].find(x=>x.d===iso);
     document.body.classList.toggle("nodata",!D); if(!D)return;
@@ -143,15 +161,15 @@
     $("date").innerHTML='<span class="wd">'+X.vaara[D.w]+'</span> <span class="dn">'+d.getUTCDate()+'</span> <span class="mo">'+X.greg[d.getUTCMonth()]+" "+d.getUTCFullYear()+"</span>";
     $("sub").textContent=X.masa[D.lm]+" "+L.masa+" · "+X.paksha[Math.floor(D.t[0][0]/15)]+" · ಶ್ರೀ "+D.yr+" ನಾಮ ಸಂವತ್ಸರ";
     const row=(l,it,f)=>"<div><dt>"+l+"</dt><dd><b>"+f(it[0][0])+"</b> <span>"+fmt(it[0][1])+" "+L.until+"</span>"+(it[1]?'<span class="nx">→ '+f(it[1][0])+"</span>":"")+"</dd></div>";
-    $("limbs").innerHTML=row(L.tithi,D.t,tithiName)+row(L.nakshatra,D.n,i=>X.nak[i])+row(L.yoga,D.y,i=>X.yoga[i])+row(L.karana,D.k,i=>X.kar[i]);
+    $("limbs").innerHTML=row(L.tithi,D.t,tithiName)+row(L.nakshatra,D.n,i=>X.nak[i])+row(L.yoga,D.y,i=>X.yoga[i])+row(L.karana,D.k,i=>X.kar[i])+"<div><dt>ಚಂದ್ರಾಷ್ಟಮ</dt><dd><b>"+N.RASI.kn[D.ch]+"</b> <span>"+(off?"ನಾಳೆ ":"ಇಂದು ")+N.RASI.kn[D.ch]+" ರಾಶಿಯವರಿಗೆ</span></dd></div>";
     $("best").innerHTML="<small>"+L.good+"</small>"+W.good.map(g=>"<b>"+g.k+"</b><span>"+span(g.w)+"</span>").join("");
     $("l-avoid").innerHTML=W.avoid.map(g=>'<li data-id="'+g.id+'"><span>'+g.k+"</span><span>"+span(g.w)+"</span></li>").join("");
-    skyV2(D,now);$("sky").setAttribute("aria-label",X.panchanga);chartV2(D,W,now);cur=[D,W,now];
+    skyV2(D,now);$("sky").setAttribute("aria-label",X.panchanga);chartV2(D,W,now);cur=[D,W,now];kpPill();kpStatus(D,W,now,off);
     document.querySelectorAll("#days button").forEach((b,i)=>b.setAttribute("aria-pressed",String(i===off)));
   }
   $("town").addEventListener("change",e=>{if(FIX){location.href="/kn/"+e.target.value+"/";return}town=e.target.value;try{localStorage.setItem("pk-kn-town",town)}catch(_){ }draw()});
   document.querySelectorAll("#days button").forEach((b,i)=>b.addEventListener("click",()=>{off=i;draw()}));
-  addEventListener("resize",()=>{if(cur)chartV2(...cur)});
+  addEventListener("resize",()=>{if(cur){chartV2(...cur);kpPill()}});
   document.querySelectorAll("[data-d]").forEach(x=>{const t=ist().iso;x.hidden=x.dataset.d<t;x.classList.toggle("now",x.dataset.d===t)});
   draw();setInterval(draw,60000);addEventListener("pageshow",()=>{$("town").value=town});
 })();
