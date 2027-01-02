@@ -20,7 +20,7 @@ Timings such as Rahu Kalam change with the city and the day, so please use the p
 - [Ekadashi 2027](https://panchangika.in/ekadashi/2027/): all Ekadashi dates with tithi times
 - [Muhurtham 2027](https://panchangika.in/muhurtham/): house-warming, new vehicle and property dates for Hyderabad. This is a first selection only; confirm the final time with a priest.
 - [Eclipses](https://panchangika.in/eclipses/): dates and Indian times, and whether each is seen in India
-- [Calendar 2027](https://panchangika.in/calendar/): free PDF in Telugu, Tamil, Hindi and English
+- [Calendar 2027](https://panchangika.in/calendar/): free PDF in Telugu, Tamil, Kannada, Hindi and English
 
 ## Guides
 - [Panchangam Guide](https://panchangika.in/meanings/): what each word means
