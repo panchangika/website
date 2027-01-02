@@ -80,11 +80,13 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")shut(null);}
       <h1 id="hero-title">కాకినాడ పంచాంగం – ఈరోజు</h1>
       <p class="v2-date" id="date"><span class="wd">శనివారం</span> <span class="dn">2</span> <span class="mo">జనవరి 2027</span></p>
       <p class="v2-sub" id="sub">మార్గశిరం · కృష్ణ పక్షం · పరాభవ నామ సంవత్సరం</p>
+      <p class="day-answer" id="day-answer" data-d="2027-01-02" style="margin:6px 0 10px;font-weight:600;line-height:1.5">కాకినాడ: ఈరోజు (శనివారం 2 జనవరి 2027) రాహుకాలం ఉ. 9:18 – ఉ. 10:41 (IST).</p>
       <p class="v2-showing" id="showing" hidden><span id="pk-other"></span> <button type="button" id="pk-back">Back to today</button></p>
       <div class="v2-now" aria-live="polite"><p class="status" id="status"></p><p class="v2-next" id="status-next"></p></div>
       <p class="v2-btns"><a class="v2-btn solid" href="#times" data-t="seeTimes">నేటి అన్ని సమయాలు</a><a class="v2-btn line" id="city-change" href="/te/city/" data-t="changeCity">ఊరు మార్చండి</a><!--xg:wab--><a class="v2-btn line" href="https://whatsapp.com/channel/0029Vb9rGqR8fewtWX36kT3n" rel="noopener">రోజూ WhatsApp లో</a><!--/xg:wab--></p>
       <p class="mytown" id="mytown" hidden></p>
       <p hidden><span id="cityline">కాకినాడ సమయాలు</span></p>
+      <script>(function(){var p=document.getElementById("day-answer"),s=document.getElementById("showing"),b=document.getElementById("days"),q=new URLSearchParams(location.search);function f(){var t=new Date(Date.now()+19800000).toISOString().slice(0,10),x=b&&b.querySelectorAll("button")[1];p.hidden=t!==p.getAttribute("data-d")||q.has("pin")||(q.has("d")&&q.get("d")!==t)||!!(s&&!s.hidden)||!!(x&&x.getAttribute("aria-pressed")==="true")}f();if(s&&window.MutationObserver)new MutationObserver(f).observe(s,{attributes:true,attributeFilter:["hidden"]});if(b)b.addEventListener("click",function(){setTimeout(f,0)})})();</script>
     </div>
     <div class="v2-sky">
       <div class="v2-med"><svg id="sky" viewBox="0 0 420 420" role="img" aria-label="Today's sky"></svg></div>
@@ -140,7 +142,7 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")shut(null);}
 </main>
 
 <footer class="v2-foot">
-  <span>© 2026 Panchangika · <a href="mailto:panchangika.in@gmail.com">panchangika.in@gmail.com</a></span>
+  <span>© 2026 Panchangika · <a href="mailto:namaste@panchangika.in">namaste@panchangika.in</a></span>
   <nav><a href="/te/meanings/" data-t="meanings">పంచాంగ గైడ్</a><a href="/te/stotrams/" id="nav-st" data-t="stotramsNav">స్తోత్రాలు</a><a href="/te/usa/" data-t="nUsa">USA</a><a href="/te/baby-names/" data-t="nBaby">పిల్లల పేర్లు</a><a href="/te/dates/" data-t="nDates">ఏకాదశి &amp; గ్రహణాలు</a><a href="/te/privacy/" data-t="privacy">గోప్యత</a><a href="/te/terms/" data-t="terms">నిబంధనలు</a><a href="/te/refund/">రీఫండ్</a><a href="/te/delivery/">డెలివరీ</a><a href="/te/contact/">సంప్రదించండి</a><a href="/te/about/">మా గురించి</a></nav>
   <span class="credit">ఊళ్ల స్థానాలు: <a href="https://www.geonames.org/" rel="nofollow">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/" rel="nofollow">CC BY 4.0</a>) · పిన్ కోడ్‌లు: <a href="https://data.gov.in/" rel="nofollow">India Post, data.gov.in</a> (GODL-India)</span>
 </footer>

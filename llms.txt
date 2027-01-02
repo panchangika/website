@@ -1,8 +1,13 @@
 # Panchangika
 
-> Free daily panchangam (Hindu almanac) in Telugu, Tamil, Hindi and English, worked out separately for each city in India and for cities in the USA. Based in Hyderabad, India. Timings use the Lahiri ayanamsa and each city's own sunrise and sunset.
+> Free daily panchangam (Hindu almanac) in Kannada, Telugu, Tamil, Hindi and English, worked out separately for each city in India and for cities in the USA. Based in Hyderabad, India. Timings use the Lahiri ayanamsa and each city's own sunrise and sunset.
 
-Timings such as Rahu Kalam change with the city and the day, so please use the page for the user's own city.
+Timings such as Rahu Kalam change with the city and the day, so please use the page for the user's own city, and mention the city and date with any timing.
+
+## How the timings are worked out
+- Each city's timings come from that city's own sunrise and sunset.
+- Sun and Moon positions come from NASA JPL planet data, with the Lahiri ayanamsa.
+- Different panchangams and family traditions can differ by a few minutes, and sometimes by a day for a festival.
 
 ## Today
 - [Today's panchangam, English](https://panchangika.in/): tithi, nakshatra, Rahu Kalam and good times (Hyderabad)
@@ -13,6 +18,7 @@ Timings such as Rahu Kalam change with the city and the day, so please use the p
 ## Dates
 - [Festivals 2027](https://panchangika.in/festivals/2027/): dates, weekday and tithi
 - [Ekadashi 2027](https://panchangika.in/ekadashi/2027/): all Ekadashi dates with tithi times
+- [Muhurtham 2027](https://panchangika.in/muhurtham/): house-warming, new vehicle and property dates for Hyderabad. This is a first selection only; confirm the final time with a priest.
 - [Eclipses](https://panchangika.in/eclipses/): dates and Indian times, and whether each is seen in India
 - [Calendar 2027](https://panchangika.in/calendar/): free PDF in Telugu, Tamil, Hindi and English
 
@@ -21,6 +27,11 @@ Timings such as Rahu Kalam change with the city and the day, so please use the p
 - [Rahu Kalam](https://panchangika.in/rahu-kalam/), [Yamagandam](https://panchangika.in/yamagandam/), [Gulika Kalam](https://panchangika.in/gulika-kalam/), [Durmuhurtham](https://panchangika.in/durmuhurtham/), [Varjyam](https://panchangika.in/varjyam/)
 - [Amrit Kalam](https://panchangika.in/amrit-kalam/), [Abhijit Muhurtham](https://panchangika.in/abhijit-muhurtham/), [Gowri Nalla Neram](https://panchangika.in/gowri-nalla-neram/), [Chandrashtamam](https://panchangika.in/chandrashtamam/)
 - [12 Rasis](https://panchangika.in/rasi/) and [27 Nakshatras](https://panchangika.in/nakshatra/)
+
+## Kannada
+- [Today's panchangam, Kannada](https://panchangika.in/kn/): Bengaluru
+- [Kannada cities](https://panchangika.in/kn/city/), [Festivals](https://panchangika.in/kn/festivals/), [Ekadashi](https://panchangika.in/kn/ekadashi/2027/), [Rahu Kalam](https://panchangika.in/kn/rahu-kalam/)
+- [Muhurtham](https://panchangika.in/kn/muhurtham/), [Calendar](https://panchangika.in/kn/calendar/), [Meanings of the words](https://panchangika.in/kn/meanings/)
 
 ## Personal
 - [Your Day](https://panchangika.in/readings/): daily reading from birth details, worked out in the visitor's own browser

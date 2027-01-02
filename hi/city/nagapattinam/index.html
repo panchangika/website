@@ -80,11 +80,13 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")shut(null);}
       <h1 id="hero-title">नागपट्टिनम पंचांग – आज</h1>
       <p class="v2-date" id="date"><span class="wd">शनिवार</span> <span class="dn">2</span> <span class="mo">जनवरी 2027</span></p>
       <p class="v2-sub" id="sub">पौष मास · कृष्ण पक्ष · विक्रम संवत 2083</p>
+      <p class="day-answer" id="day-answer" data-d="2027-01-02" style="margin:6px 0 10px;font-weight:600;line-height:1.5">नागपट्टिनम: आज (शनिवार 2 जनवरी 2027) राहु काल सुबह 9:22 – सुबह 10:48 (IST)।</p>
       <p class="v2-showing" id="showing" hidden><span id="pk-other"></span> <button type="button" id="pk-back">Back to today</button></p>
       <div class="v2-now" aria-live="polite"><p class="status" id="status"></p><p class="v2-next" id="status-next"></p></div>
       <p class="v2-btns"><a class="v2-btn solid" href="#times" data-t="seeTimes">आज के सभी समय</a><a class="v2-btn line" id="city-change" href="/hi/city/" data-t="changeCity">शहर बदलें</a><!--xg:wab--><a class="v2-btn line" href="https://whatsapp.com/channel/0029VbEJmADA2pLF3rHCHU2o" rel="noopener">रोज़ WhatsApp पर</a><!--/xg:wab--></p>
       <p class="mytown" id="mytown" hidden></p>
       <p hidden><span id="cityline">नागपट्टिनम के समय</span></p>
+      <script>(function(){var p=document.getElementById("day-answer"),s=document.getElementById("showing"),b=document.getElementById("days"),q=new URLSearchParams(location.search);function f(){var t=new Date(Date.now()+19800000).toISOString().slice(0,10),x=b&&b.querySelectorAll("button")[1];p.hidden=t!==p.getAttribute("data-d")||q.has("pin")||(q.has("d")&&q.get("d")!==t)||!!(s&&!s.hidden)||!!(x&&x.getAttribute("aria-pressed")==="true")}f();if(s&&window.MutationObserver)new MutationObserver(f).observe(s,{attributes:true,attributeFilter:["hidden"]});if(b)b.addEventListener("click",function(){setTimeout(f,0)})})();</script>
     </div>
     <div class="v2-sky">
       <div class="v2-med"><svg id="sky" viewBox="0 0 420 420" role="img" aria-label="Today's sky"></svg></div>
@@ -140,7 +142,7 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")shut(null);}
 </main>
 
 <footer class="v2-foot">
-  <span>© 2026 Panchangika · <a href="mailto:panchangika.in@gmail.com">panchangika.in@gmail.com</a></span>
+  <span>© 2026 Panchangika · <a href="mailto:namaste@panchangika.in">namaste@panchangika.in</a></span>
   <nav><a href="/hi/meanings/" data-t="meanings">पंचांग गाइड</a><a href="/hi/stotrams/" id="nav-st" data-t="stotramsNav">स्तोत्र</a><a href="/hi/usa/" data-t="nUsa">USA</a><a href="/hi/baby-names/" data-t="nBaby">बच्चों के नाम</a><a href="/hi/dates/" data-t="nDates">एकादशी और ग्रहण</a><a href="/hi/privacy/" data-t="privacy">गोपनीयता</a><a href="/hi/terms/" data-t="terms">नियम</a><a href="/hi/refund/">रिफ़ंड</a><a href="/hi/delivery/">डिलीवरी</a><a href="/hi/contact/">संपर्क</a><a href="/hi/about/">हमारे बारे में</a></nav>
   <span class="credit">शहरों की जगह: <a href="https://www.geonames.org/" rel="nofollow">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/" rel="nofollow">CC BY 4.0</a>) · पिन कोड: <a href="https://data.gov.in/" rel="nofollow">India Post, data.gov.in</a> (GODL-India)</span>
 </footer>

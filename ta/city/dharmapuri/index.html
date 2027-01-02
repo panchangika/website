@@ -80,11 +80,13 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")shut(null);}
       <h1 id="hero-title">தருமபுரி பஞ்சாங்கம் – இன்று</h1>
       <p class="v2-date" id="date"><span class="wd">சனி</span> <span class="dn">2</span> <span class="mo">ஜனவரி 2027</span></p>
       <p class="v2-sub" id="sub">மார்கழி 18 · தேய்பிறை · பராபவ வருடம்</p>
+      <p class="day-answer" id="day-answer" data-d="2027-01-02" style="margin:6px 0 10px;font-weight:600;line-height:1.5">தருமபுரி: இன்று (சனி 2 ஜனவரி 2027) ராகு காலம் காலை 9:30 – காலை 10:55 (IST).</p>
       <p class="v2-showing" id="showing" hidden><span id="pk-other"></span> <button type="button" id="pk-back">Back to today</button></p>
       <div class="v2-now" aria-live="polite"><p class="status" id="status"></p><p class="v2-next" id="status-next"></p></div>
       <p class="v2-btns"><a class="v2-btn solid" href="#times" data-t="seeTimes">இன்றைய எல்லா நேரங்களும்</a><a class="v2-btn line" id="city-change" href="/ta/city/" data-t="changeCity">ஊரை மாற்றுங்கள்</a><!--xg:wab--><a class="v2-btn line" href="https://whatsapp.com/channel/0029VbDjBHEBfxo65RFk7V47" rel="noopener">தினமும் WhatsApp-இல்</a><!--/xg:wab--></p>
       <p class="mytown" id="mytown" hidden></p>
       <p hidden><span id="cityline">தருமபுரி நேரம்</span></p>
+      <script>(function(){var p=document.getElementById("day-answer"),s=document.getElementById("showing"),b=document.getElementById("days"),q=new URLSearchParams(location.search);function f(){var t=new Date(Date.now()+19800000).toISOString().slice(0,10),x=b&&b.querySelectorAll("button")[1];p.hidden=t!==p.getAttribute("data-d")||q.has("pin")||(q.has("d")&&q.get("d")!==t)||!!(s&&!s.hidden)||!!(x&&x.getAttribute("aria-pressed")==="true")}f();if(s&&window.MutationObserver)new MutationObserver(f).observe(s,{attributes:true,attributeFilter:["hidden"]});if(b)b.addEventListener("click",function(){setTimeout(f,0)})})();</script>
     </div>
     <div class="v2-sky">
       <div class="v2-med"><svg id="sky" viewBox="0 0 420 420" role="img" aria-label="Today's sky"></svg></div>
@@ -140,7 +142,7 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")shut(null);}
 </main>
 
 <footer class="v2-foot">
-  <span>© 2026 Panchangika · <a href="mailto:panchangika.in@gmail.com">panchangika.in@gmail.com</a></span>
+  <span>© 2026 Panchangika · <a href="mailto:namaste@panchangika.in">namaste@panchangika.in</a></span>
   <nav><a href="/ta/meanings/" data-t="meanings">பஞ்சாங்க வழிகாட்டி</a><a href="/ta/stotrams/" id="nav-st" data-t="stotramsNav">ஸ்தோத்திரங்கள்</a><a href="/ta/usa/" data-t="nUsa">USA</a><a href="/ta/baby-names/" data-t="nBaby">குழந்தைப் பெயர்கள்</a><a href="/ta/dates/" data-t="nDates">ஏகாதசி &amp; கிரகணங்கள்</a><a href="/ta/privacy/" data-t="privacy">தனியுரிமை</a><a href="/ta/terms/" data-t="terms">விதிமுறைகள்</a><a href="/ta/refund/">ரீஃபண்ட்</a><a href="/ta/delivery/">டெலிவரி</a><a href="/ta/contact/">தொடர்புக்கு</a><a href="/ta/about/">எங்களைப் பற்றி</a></nav>
   <span class="credit">ஊர்களின் இருப்பிடம்: <a href="https://www.geonames.org/" rel="nofollow">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/" rel="nofollow">CC BY 4.0</a>) · பின்கோடுகள்: <a href="https://data.gov.in/" rel="nofollow">India Post, data.gov.in</a> (GODL-India)</span>
 </footer>

@@ -80,11 +80,13 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")shut(null);}
       <h1 id="hero-title">Mannargudi Panchangam Today</h1>
       <p class="v2-date" id="date"><span class="wd">Saturday</span> <span class="dn">2</span> <span class="mo">January 2027</span></p>
       <p class="v2-sub" id="sub">Margashira masa · Krishna Paksha · Parabhava nama samvatsaram</p>
+      <p class="day-answer" id="day-answer" data-d="2027-01-02" style="margin:6px 0 10px;font-weight:600;line-height:1.5">Rahu Kalam in Mannargudi today, Saturday, 2 January 2027, is 9:23 AM – 10:50 AM (IST).</p>
       <p class="v2-showing" id="showing" hidden><span id="pk-other"></span> <button type="button" id="pk-back">Back to today</button></p>
       <div class="v2-now" aria-live="polite"><p class="status" id="status"></p><p class="v2-next" id="status-next"></p></div>
       <p class="v2-btns"><a class="v2-btn solid" href="#times" data-t="seeTimes">See all times today</a><a class="v2-btn line" id="city-change" href="/city/" data-t="changeCity">Change city</a><!--xg:wab--><a class="v2-btn line" href="https://whatsapp.com/channel/0029VbED6csKQuJRkevtPc3c" rel="noopener">Daily on WhatsApp</a><!--/xg:wab--></p>
       <p class="mytown" id="mytown" hidden></p>
       <p hidden><span id="cityline">Times for Mannargudi</span></p>
+      <script>(function(){var p=document.getElementById("day-answer"),s=document.getElementById("showing"),b=document.getElementById("days"),q=new URLSearchParams(location.search);function f(){var t=new Date(Date.now()+19800000).toISOString().slice(0,10),x=b&&b.querySelectorAll("button")[1];p.hidden=t!==p.getAttribute("data-d")||q.has("pin")||(q.has("d")&&q.get("d")!==t)||!!(s&&!s.hidden)||!!(x&&x.getAttribute("aria-pressed")==="true")}f();if(s&&window.MutationObserver)new MutationObserver(f).observe(s,{attributes:true,attributeFilter:["hidden"]});if(b)b.addEventListener("click",function(){setTimeout(f,0)})})();</script>
     </div>
     <div class="v2-sky">
       <div class="v2-med"><svg id="sky" viewBox="0 0 420 420" role="img" aria-label="Today's sky"></svg></div>
@@ -140,7 +142,7 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")shut(null);}
 </main>
 
 <footer class="v2-foot">
-  <span>© 2026 Panchangika · <a href="mailto:panchangika.in@gmail.com">panchangika.in@gmail.com</a></span>
+  <span>© 2026 Panchangika · <a href="mailto:namaste@panchangika.in">namaste@panchangika.in</a></span>
   <nav><a href="/meanings/" data-t="meanings">Panchangam Guide</a><a href="/stotrams/" id="nav-st" data-t="stotramsNav">Stotrams</a><a href="/usa/" data-t="nUsa">USA</a><a href="/baby-names/" data-t="nBaby">Baby names</a><a href="/dates/" data-t="nDates">Ekadashi &amp; Eclipses</a><a href="/privacy.html" data-t="privacy">Privacy</a><a href="/terms.html" data-t="terms">Terms</a><a href="/refund.html">Refunds</a><a href="/delivery.html">Delivery</a><a href="/contact.html">Contact</a><a href="/about.html">About us</a></nav>
   <span class="credit">City locations: <a href="https://www.geonames.org/" rel="nofollow">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/" rel="nofollow">CC BY 4.0</a>) · PIN codes: <a href="https://data.gov.in/" rel="nofollow">India Post, data.gov.in</a> (GODL-India)</span>
 </footer>
