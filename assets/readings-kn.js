@@ -1,6 +1,6 @@
 /* Panchangika · Your readings: the page (16 Dec 2026).
    Uses ReadingsCore (the calculations) and ReadingsText (the words).
-   Birth details stay in this browser. They are kept on the phone (localStorage) only when the
+   Name, date, time and place of birth stay in this browser; only the sky table for the birth year is fetched. They are kept on the phone (localStorage) only when the
    visitor ticks "Remember my details", and "Remove my details" deletes them.
    The week and the month open freely. When the site turns ads on (data-ads="on" on #rd-app),
    they open after a short ad instead; that ad is still a stand-in. */
@@ -69,6 +69,75 @@
   ];
   const DEFAULT_TOWN = { en: "hyderabad", te: "hyderabad", ta: "chennai", hi: "delhi", kn: "bengaluru" }[lang];
   const LANG_COL = { en: 1, te: 2, ta: 3, hi: 4, kn: 1 }[lang];
+
+  // words added on 1 Jan 2027 (Today / Tomorrow, My family, muhurtham link, share message)
+  const X = {
+    en: { removeOne: "Remove {n}", removeAll: "Remove everyone", removedOne: "{n} was removed. Others still saved on this phone: {c}.", removedAll: "All saved details were removed from this phone.", tomorrow: "Tomorrow", saveAs: "Save as (for example Me, Spouse, Mom)", me: "Me", person: "Person", add: "+ Add", family: "My family", full: "5 people are already saved. Remove one to add another.",
+      muh: "Buying a car, plot, or shifting house? See muhurtham dates", swap: [["Today's", "Tomorrow's"], ["today's", "tomorrow's"], ["Today", "Tomorrow"], ["today", "tomorrow"]] },
+    te: { removeOne: "{n} వివరాలు తీసివేయండి", removeAll: "అందరినీ తీసివేయండి", removedOne: "{n} వివరాలు తీసివేశాం. ఈ ఫోన్‌లో ఇంకా సేవ్ ఉన్నవారు: {c}.", removedAll: "సేవ్ చేసిన వివరాలన్నీ ఈ ఫోన్ నుండి తీసివేశాం.", tomorrow: "రేపు", saveAs: "ఏ పేరుతో సేవ్ చేయాలి (ఉదా: నేను, అమ్మ)", me: "నేను", person: "వ్యక్తి", add: "+ చేర్చండి", family: "నా కుటుంబం", full: "ఇప్పటికే 5 మంది సేవ్ అయ్యారు. మరొకరిని చేర్చాలంటే ఒకరిని తీసివేయండి.",
+      muh: "కారు, స్థలం కొంటున్నారా, ఇల్లు మారుతున్నారా? ముహూర్తాలు చూడండి", swap: [["ఈ రోజు", "రేపు"], ["ఈరోజు", "రేపు"], ["నేటి", "రేపటి"]] },
+    ta: { removeOne: "{n} விவரங்களை நீக்கு", removeAll: "அனைவரையும் நீக்கு", removedOne: "{n} விவரங்கள் நீக்கப்பட்டன. இந்த போனில் இன்னும் சேமிப்பில் உள்ளவர்கள்: {c}.", removedAll: "சேமித்த எல்லா விவரங்களும் இந்த போனிலிருந்து நீக்கப்பட்டன.", tomorrow: "நாளை", saveAs: "எந்தப் பெயரில் சேமிக்க (எ.கா: நான், அம்மா)", me: "நான்", person: "நபர்", add: "+ சேர்", family: "என் குடும்பம்", full: "ஏற்கனவே 5 பேர் சேமிக்கப்பட்டுள்ளனர். இன்னொருவரைச் சேர்க்க ஒருவரை நீக்குங்கள்.",
+      muh: "கார், மனை வாங்குகிறீர்களா, வீடு மாறுகிறீர்களா? முகூர்த்த நாட்களைப் பாருங்கள்", swap: [["இன்றைய", "நாளைய"], ["இன்றைக்கு", "நாளைக்கு"], ["இன்று", "நாளை"]] },
+    hi: { removeOne: "{n} का विवरण हटाएँ", removeAll: "सभी को हटाएँ", removedOne: "{n} का विवरण हटा दिया गया। इस फ़ोन पर अभी भी सेव लोग: {c}।", removedAll: "सेव किया गया सारा विवरण इस फ़ोन से हटा दिया गया।", tomorrow: "कल", saveAs: "किस नाम से सेव करें (जैसे मैं, माँ)", me: "मैं", person: "व्यक्ति", add: "+ जोड़ें", family: "मेरा परिवार", full: "5 लोग पहले से सेव हैं। नया जोड़ने के लिए किसी एक को हटाएँ।",
+      muh: "गाड़ी या ज़मीन खरीद रहे हैं, या घर बदल रहे हैं? मुहूर्त देखें", swap: [["आज के", "कल के"], ["आज का", "कल का"], ["आज", "कल"]] },
+    kn: { removeOne: "{n} ವಿವರ ತೆಗೆದುಹಾಕಿ", removeAll: "ಎಲ್ಲರನ್ನೂ ತೆಗೆದುಹಾಕಿ", removedOne: "{n} ವಿವರ ತೆಗೆಯಲಾಗಿದೆ. ಈ ಫೋನ್‌ನಲ್ಲಿ ಇನ್ನೂ ಉಳಿದಿರುವವರು: {c}.", removedAll: "ಉಳಿಸಿದ ಎಲ್ಲಾ ವಿವರಗಳನ್ನು ಈ ಫೋನ್‌ನಿಂದ ತೆಗೆಯಲಾಗಿದೆ.", tomorrow: "ನಾಳೆ", saveAs: "ಯಾವ ಹೆಸರಿನಲ್ಲಿ ಉಳಿಸಬೇಕು (ಉದಾ: ನಾನು, ಅಮ್ಮ)", me: "ನಾನು", person: "ವ್ಯಕ್ತಿ", add: "+ ಸೇರಿಸಿ", family: "ನನ್ನ ಕುಟುಂಬ", full: "ಈಗಾಗಲೇ 5 ಜನರನ್ನು ಉಳಿಸಲಾಗಿದೆ. ಇನ್ನೊಬ್ಬರನ್ನು ಸೇರಿಸಲು ಒಬ್ಬರನ್ನು ತೆಗೆದುಹಾಕಿ.",
+      muh: "ಕಾರು ಅಥವಾ ನಿವೇಶ ಕೊಳ್ಳುತ್ತಿದ್ದೀರಾ, ಮನೆ ಬದಲಿಸುತ್ತಿದ್ದೀರಾ? ಮುಹೂರ್ತಗಳನ್ನು ನೋಡಿ", swap: [["ಇಂದಿನ", "ನಾಳೆಯ"], ["ಇಂದಿಗೆ", "ನಾಳೆಗೆ"], ["ಇಂದು", "ನಾಳೆ"]] }
+  }[lang];
+  // favourable colour of the lagna lord and rasi lord: the table of the Janma Jathakam report (1 Jan 2027)
+  const FAV = {"en": {"label": "Favourable colour", "note": "custom", "c": {"Sun": "red and saffron", "Moon": "white", "Mars": "red", "Mercury": "green", "Jupiter": "yellow", "Venus": "white and light shades", "Saturn": "dark blue"}}, "te": {"label": "అనుకూల రంగు", "note": "సంప్రదాయం", "c": {"Sun": "ఎరుపు, కాషాయం", "Moon": "తెలుపు", "Mars": "ఎరుపు", "Mercury": "ఆకుపచ్చ", "Jupiter": "పసుపు", "Venus": "తెలుపు, లేత రంగులు", "Saturn": "ముదురు నీలం"}}, "ta": {"label": "அனுகூல நிறம்", "note": "மரபுப்படி", "c": {"Sun": "சிவப்பு, காவி", "Moon": "வெள்ளை", "Mars": "சிவப்பு", "Mercury": "பச்சை", "Jupiter": "மஞ்சள்", "Venus": "வெள்ளை, இளம் நிறங்கள்", "Saturn": "கருநீலம்"}}, "hi": {"label": "अनुकूल रंग", "note": "परंपरा के अनुसार", "c": {"Sun": "लाल, केसरिया", "Moon": "सफ़ेद", "Mars": "लाल", "Mercury": "हरा", "Jupiter": "पीला", "Venus": "सफ़ेद, हल्के रंग", "Saturn": "गहरा नीला"}}, "kn": {"label": "ಅನುಕೂಲದ ಬಣ್ಣ", "note": "ಸಂಪ್ರದಾಯ", "c": {"Sun": "ಕೆಂಪು ಮತ್ತು ಕೇಸರಿ", "Moon": "ಬಿಳಿ", "Mars": "ಕೆಂಪು", "Mercury": "ಹಸಿರು", "Jupiter": "ಹಳದಿ", "Venus": "ಬಿಳಿ ಮತ್ತು ತಿಳಿ ಬಣ್ಣಗಳು", "Saturn": "ಕಡು ನೀಲಿ"}}}[lang];
+  // up to 5 people, kept only in this browser; CUR = the saved person on screen (null = a new one)
+  const FAM = "pk-readings-family-v1", MAX_PEOPLE = 5;
+  let CUR = null;
+  const family = () => {
+    const f = store.get(FAM); if (Array.isArray(f)) return f.filter(p => p && p.s);
+    const one = store.get(KEY); return one && one.v === 1 ? [{ label: one.name || X.me, s: one }] : [];
+  };
+  function saveFamily(f) {
+    if (!f.length) { store.del(FAM); store.del(KEY); CUR = null; return; }
+    store.set(FAM, f); store.set(KEY, f[CUR !== null && f[CUR] ? CUR : 0].s);
+  }
+  // keeps (or, with the tick removed, forgets) the person on screen; others are never overwritten
+  function keep(s) {
+    const f = family();
+    if (!$("rd-remember").checked) { if (CUR !== null && f[CUR]) { f.splice(CUR, 1); CUR = null; saveFamily(f); } drawFamily(); return; }
+    const old = CUR !== null ? f[CUR] : null;
+    if (!old && f.length >= MAX_PEOPLE) { drawFamily(X.full); return; }
+    const typed = $("rd-saveas") ? $("rd-saveas").value.trim().slice(0, 20) : "";
+    const label = typed || (old && old.label) || s.name || (f.length ? `${X.person} ${f.length + 1}` : X.me);
+    if (old) f[CUR] = { label, s }; else { f.push({ label, s }); CUR = f.length - 1; }
+    saveFamily(f); drawFamily();
+  }
+  function drawFamily(msg) {
+    const box = $("rd-family"); if (!box) return;
+    const f = family();
+    box.hidden = !f.length;
+    box.innerHTML = f.map((p, i) => `<button type="button" data-person="${i}" aria-pressed="${i === CUR}">${esc(p.label)}</button>`).join("")
+      + (f.length < MAX_PEOPLE ? `<button type="button" data-person="new">${esc(X.add)}</button>` : "")
+      + (msg ? `<p class="rd-warn">${esc(msg)}</p>` : "");
+    box.querySelectorAll("[data-person]").forEach(b => b.addEventListener("click", () => openPerson(b.dataset.person)));
+  }
+  function blankForm() {
+    $("rd-form").reset(); $("rd-time").disabled = false; QR = QN = null; setMode("quick"); tab = 0;
+    document.querySelectorAll("[data-r]").forEach(b => b.setAttribute("aria-pressed", "false"));
+    $("rd-stars").innerHTML = ""; $("rd-starlbl").hidden = true;
+    const def = placeByName[DEFAULT_TOWN]; if (def) { $("rd-born").value = def.label; $("rd-now").value = def.label; }
+    ["rd-born", "rd-now"].forEach(id => fieldNote(id, ""));
+  }
+  function openPerson(which) {
+    const p = which === "new" ? null : family()[+which];
+    blankForm(); tab = 0; shareWith(null);
+    if (!p || !placeByName[p.s.now] || (p.s.mode !== "quick" && !placeByName[p.s.born])) {
+      CUR = null; S = null; $("rd-remember").checked = true; $("rd-form").hidden = false; $("rd-out").innerHTML = ""; drawFamily(); return;
+    }
+    CUR = +which; fillForm(p.s); $("rd-saveas").value = p.label; drawFamily(); saveFamily(family()); show(p.s);
+  }
+  // "Send to family": today's (or tomorrow's) good time, Rahu Kalam and town only; no name, birth detail or reading
+  let SHARE_LINK = null, SHARE_WAS = "";
+  function shareWith(text) {
+    if (!SHARE_LINK) { SHARE_LINK = document.querySelector('a[href^="https://wa.me/?text="]'); if (SHARE_LINK) SHARE_WAS = SHARE_LINK.getAttribute("href"); }
+    if (!SHARE_LINK) return;
+    SHARE_LINK.setAttribute("href", text ? "https://wa.me/?text=" + encodeURIComponent(text) : SHARE_WAS);
+  }
 
   let N, WORDS, PLACES = [], placeByName = {};
 
@@ -182,7 +251,7 @@
     return { v: 1, name: $("rd-name").value.trim().slice(0, 40), y, m, d, hh, mi, timeKnown: !unk, born: born.key, now: now.key, pick: null };
   }
   function fillForm(s) {
-    if (s.mode === "quick") { setMode("quick"); pickRasi(s.rasi); pickStar(s.nak); const n = placeByName[s.now]; if (n) $("rd-now").value = n.label; $("rd-remember").checked = !!store.get(KEY); return; }
+    if (s.mode === "quick") { setMode("quick"); pickRasi(s.rasi); pickStar(s.nak); const n = placeByName[s.now]; if (n) $("rd-now").value = n.label; $("rd-remember").checked = CUR !== null; saveAsBox(); return; }
     setMode("birth");
     $("rd-name").value = s.name || "";
     $("rd-date").value = C.isoOf(s.y, s.m, s.d);
@@ -191,8 +260,9 @@
     const b = placeByName[s.born], n = placeByName[s.now];
     if (b) $("rd-born").value = b.label;
     if (n) $("rd-now").value = n.label;
-    $("rd-remember").checked = !!store.get(KEY);
+    $("rd-remember").checked = CUR !== null; saveAsBox();
   }
+  function saveAsBox() { const w = $("rd-saveaswrap"); if (w) w.hidden = !$("rd-remember").checked; }
 
   // ------------------------------------------------------------------ the reading
   let S = null, NAT = null, BORN = null, NOW = null, tab = 0, READY = false;
@@ -224,6 +294,11 @@
       const dn = C.dashaAt(NAT.dasha, D.sr);
       h += `<p class="rd-born rd-info">${esc(fill(T.birthInfo, { rasi: N.RASI[lang][NAT.rasi], nak: N.NAKSHATRA[lang][NAT.nak], pada: NAT.pada, maha: dn ? graha(dn.maha) : "" }))}</p>`;
     }
+    const nowJD = Date.now() / 864e5 + 2440587.5, ch = C.moonSpans((NAT.rasi + 7) % 12, nowJD, 40).find(x => x.to > nowJD);
+    // quick scan (1 Jan 2027): favourable colour (same rule as the Janma Jathakam) and the next Chandrashtamam
+    const lords = [NAT.quick || NAT.lagna === null || NAT.lagna === undefined ? null : C.RASI_LORD[NAT.lagna], C.RASI_LORD[NAT.rasi]];
+    const colours = [...new Set(lords.filter(Boolean))].map(g => FAV.c[g]).join("; ");
+    h += `<p class="rd-next"><b>${esc(FAV.label)}:</b> ${esc(colours)} (${esc(FAV.note)})${ch ? `<br><b>${esc(T.nextChandra)}:</b> ${ch.from ? esc(fmtWhen(ch.from, z)) + " –" : esc(T.to)} ${esc(fmtWhen(ch.to, z))}` : ""}</p>`;
     h += `</div>
       <div class="rd-acts"><button type="button" class="rd-link" id="rd-change">${esc(T.change)}</button></div></div>`;
     if (!NAT.quick && !S.timeKnown) {
@@ -236,18 +311,24 @@
           <button type="button" class="rd-pick${onB ? " on" : ""}" data-pick="b">${esc(b)}</button></p>`;
       }
     }
-    if (DAILY_ONLY) {   // week and month tabs shown, marked "coming soon" until the paid launch
-      h += `<div class="rd-tabs" role="tablist">${T.tabs.map((t, i) => `<button type="button" role="tab" data-tab="${i}" aria-selected="${i === tab}">${esc(t)}${i ? `<small class="rd-soon">${esc(T.soonTag)}</small>` : ""}</button>`).join("")}</div>`;
-      h += `<div id="rd-panel" role="tabpanel">${tab === 0 ? todayHTML(today, D)
-        : `<section class="rd-comingsoon"><h2>${esc(tab === 1 ? T.soonWeek : T.soonMonth)}</h2><p>${esc(T.soonSub)}</p>
-           <button type="button" class="rd-btn" data-tab="0">${esc(T.tabs[0])}</button></section>`}</div>`;
+    const shown = DAILY_ONLY && tab === 1 ? C.addDays(today, 1) : today;
+    if (DAILY_ONLY) {   // Today | Tomorrow (1 Jan 2027); week and month stay for the paid launch
+      h += `<div class="rd-tabs" role="tablist">${[T.tabs[0], X.tomorrow].map((t, i) => `<button type="button" role="tab" data-tab="${i}" aria-selected="${i === tab}">${esc(t)}</button>`).join("")}</div>`;
+      let day = todayHTML(shown, tab === 1 ? C.day(NAT, shown, NOW) : D, today);
+      if (tab === 1) X.swap.forEach(([from, to]) => { day = day.split(from).join(to); });
+      h += `<div id="rd-panel" role="tabpanel">${day}</div>`;
     } else {
       h += `<div class="rd-tabs" role="tablist">${T.tabs.map((t, i) => `<button type="button" role="tab" data-tab="${i}" aria-selected="${i === tab}">${esc(t)}</button>`).join("")}</div>`;
-      h += `<div id="rd-panel" role="tabpanel">${tab === 0 ? todayHTML(today, D) : gate(tab === 1 ? "week" : "month", today)}</div>`;
+      h += `<div id="rd-panel" role="tabpanel">${tab === 0 ? todayHTML(today, D, today) : gate(tab === 1 ? "week" : "month", today)}</div>`;
     }
     h += paidHTML();
     out.innerHTML = h;
     wire(today);
+    const SD = shown === today ? D : C.day(NAT, shown, NOW), G = C.clearTime ? C.clearTime(SD) : null;
+    shareWith([`${NOW.label} · ${fmtDate(shown, true)}`,
+      G ? `${G.kind === "abhijit" ? (N.LABEL[lang].abhijit || { ta: "அபிஜித் முகூர்த்தம்" }[lang] || "Abhijit Muhurtham") : T.good}: ${span(G.from, G.to, z)}` : "",
+      `${N.LABEL[lang].rahu}: ${span(SD.kalam.rahu[0], SD.kalam.rahu[1], z)}`,
+      `https://panchangika.in${lang === "en" ? "" : "/" + lang}/readings/`].filter(Boolean).join("\n"));
   }
 
   // one life area as a section that opens and closes (summary = the overview line)
@@ -261,7 +342,7 @@
   const bigLines = (a, big) => (big[a] || []).map(k => `<p>${esc(T.areaBig[a][k])}</p>`).join("");
   const dayList = arr => (arr.length ? arr.map(d => esc(fmtDate(d.iso))).join(" · ") : esc(T.noneHere));
 
-  function todayHTML(today, D) {
+  function todayHTML(today, D, realToday) {
     const z = NOW.zone, n = Math.floor(Date.parse(today + "T00:00:00Z") / 864e5);
     // overview
     let h = `<section class="rd-day rd-${D.tone}"><p class="rd-date">${esc(fill(T.forDay, { date: fmtDate(today, true) }))}</p>
@@ -290,6 +371,8 @@
       if (lvl !== "good") { const g = ahead.find(d => d.areas[a] >= 1); if (g) body += `<p><b>${esc(fill(T.nextGood, { date: fmtDate(g.iso) }))}</b></p>`; }
       h += areaBox(a, lvl, L[n % 2], body + tipHTML(a));
     });
+    // one link, in sight under the areas and their "next good day" lines
+    h += `<p><a class="rd-go2" href="${esc(SITE + (lang === "en" ? "" : "/" + lang) + "/muhurtham/")}">${esc(X.muh)} →</a></p>`;
     // why
     const why = [`${T.house(D.house)}: ${T.houseLine[D.house]}`,
       fill(T.tara, { today: N.NAKSHATRA[lang][D.nak], birth: N.NAKSHATRA[lang][NAT.nak], tara: T.taraName[D.tara], meaning: T.taraMeaning[D.tara] })];
@@ -316,7 +399,7 @@
     // one piece of the chart a day
     h += `<h3>${esc(T.chart)}</h3><p class="rd-fact">${esc(chartFact(today))}</p>`;
     // coming up
-    h += `<h3>${esc(T.comingUp)}</h3><ul class="rd-list">${comingUp(today, D).join("")}</ul>
+    h += `<h3>${esc(T.comingUp)}</h3><ul class="rd-list">${comingUp(realToday, D).join("")}</ul>
       <p><a href="${SITE}${lang === "en" ? "" : "/" + lang}/festivals/">${esc(T.festivals)} →</a></p>`;
     return h;
   }
@@ -495,19 +578,29 @@
     return h;
   }
 
+  // the remove buttons say exactly what they remove: one person (when more are saved) or everything
+  function forgetHTML() {
+    const f = family(), btn = (id, t) => `<button type="button" class="rd-link" id="${id}">${esc(t)}</button>`;
+    if (f.length < 2) return btn("rd-forget-all", T.forget);
+    return (CUR !== null && f[CUR] ? btn("rd-forget", X.removeOne.replace("{n}", () => f[CUR].label)) + " · " : "") + btn("rd-forget-all", X.removeAll);
+  }
   const paidHTML = () => (DAILY_ONLY ? "" : `<section class="rd-paid"><h3>${esc(T.paidTitle)}</h3><p>${esc(T.paidText)}</p></section>`) + `
-    <p class="rd-small"><button type="button" class="rd-link" id="rd-forget">${esc(T.forget)}</button></p>`;
+    <p class="rd-small">${forgetHTML()}</p>`;
+  function forget(everyone) {
+    let f = family(), name = "";
+    if (!everyone && CUR !== null && f[CUR]) name = f.splice(CUR, 1)[0].label; else f = [];
+    CUR = null; saveFamily(f); store.del(UNLOCK); S = null; tab = 0; blankForm(); shareWith(null); drawFamily(); saveAsBox();
+    $("rd-form").hidden = false;
+    $("rd-out").innerHTML = `<p class="rd-note">${esc(f.length ? X.removedOne.replace("{n}", () => name).replace("{c}", f.length) : X.removedAll)}</p>`;
+  }
 
   function wire(today) {
     document.querySelectorAll("[data-tab]").forEach(b => b.addEventListener("click", () => { tab = +b.dataset.tab; render(today); }));
     document.querySelectorAll("[data-pick]").forEach(b => b.addEventListener("click", () => {
-      S.pick = b.dataset.pick; if (store.get(KEY)) store.set(KEY, S); show(S);
+      S.pick = b.dataset.pick; const f = family(); if (CUR !== null && f[CUR]) { f[CUR].s = S; saveFamily(f); } show(S);
     }));
-    $("rd-change").addEventListener("click", () => { fillForm(S); $("rd-form").hidden = false; $("rd-out").innerHTML = ""; $("rd-date").focus(); });
-    $("rd-forget").addEventListener("click", () => {
-      store.del(KEY); store.del(UNLOCK); S = null; $("rd-form").reset(); $("rd-time").disabled = false;
-      $("rd-form").hidden = false; $("rd-out").innerHTML = `<p class="rd-note">${esc(T.forgotten)}</p>`;
-    });
+    $("rd-change").addEventListener("click", () => { fillForm(S); if (CUR !== null && family()[CUR]) $("rd-saveas").value = family()[CUR].label; shareWith(null); $("rd-form").hidden = false; $("rd-out").innerHTML = ""; $("rd-date").focus(); });
+    ["rd-forget", "rd-forget-all"].forEach(id => { const el = $(id); if (el) el.addEventListener("click", () => forget(id === "rd-forget-all")); });
     const ad = $("rd-ad");
     if (ad) ad.addEventListener("click", () => {
       // SAMPLE ONLY: here the live page would show a rewarded ad (for example Google AdSense
@@ -553,6 +646,10 @@
 
   function start() {
     buildQuick();
+    // family pills above the form, and "Save as" under the remember tick
+    $("rd-form").insertAdjacentHTML("beforebegin", `<div class="rd-family" id="rd-family" role="group" aria-label="${esc(X.family)}" hidden></div>`);
+    $("rd-remember").parentNode.insertAdjacentHTML("afterend", `<label id="rd-saveaswrap" hidden>${esc(X.saveAs)}<input type="text" id="rd-saveas" list="rd-whos" maxlength="20" autocomplete="off"></label><datalist id="rd-whos"></datalist>`);
+    $("rd-remember").addEventListener("change", saveAsBox);
     $("rd-unknown").addEventListener("change", e => { $("rd-time").disabled = e.target.checked; });
     // The button is a plain button with its own click, so it also works where a page may not
     // submit forms (for example inside an embedded preview). Enter in a field does the same.
@@ -561,7 +658,7 @@
       if (!READY) { $("rd-out").innerHTML = `<p class="rd-note">${esc(T.loading)}</p>`; return; }
       const r = readForm();
       if (r.err) { $("rd-out").innerHTML = `<p class="rd-warn">${r.html || esc(r.err)}</p>`; return; }
-      if ($("rd-remember").checked) store.set(KEY, r); else store.del(KEY);
+      keep(r);
       tab = 0; show(r);
     };
     $("rd-go").addEventListener("click", go);
@@ -578,10 +675,13 @@
       let R0 = r !== null && /^\d+$/.test(r) && +r < 12 ? +r : null, K0 = k !== null && /^\d+$/.test(k) && +k < 27 ? +k : null;
       if (R0 === null && K0 !== null && Math.floor(K0 * 4 / 9) === Math.floor((K0 * 4 + 3) / 9)) R0 = Math.floor(K0 * 4 / 9);   // star in one rasi only
       if (R0 !== null) { setMode("quick"); pickRasi(R0); if (K0 !== null && Math.floor(K0 * 4 / 9) <= R0 && R0 <= Math.floor((K0 * 4 + 3) / 9)) pickStar(K0); }
-      if (R0 !== null || K0 !== null) return;   // let the visitor confirm the town and tap the button
+      if (R0 !== null || K0 !== null) { drawFamily(); return; }   // let the visitor confirm the town and tap the button
     } catch (e) { /* old browser: ignore */ }
-    const saved = store.get(KEY);
-    if (saved && saved.v === 1 && placeByName[saved.now] && (saved.mode === "quick" || placeByName[saved.born])) show(saved);
+    const f = family(), last = JSON.stringify(store.get(KEY));
+    let i = f.findIndex(p => JSON.stringify(p.s) === last); if (i < 0) i = 0;
+    const saved = f[i] && f[i].s;
+    if (saved && saved.v === 1 && placeByName[saved.now] && (saved.mode === "quick" || placeByName[saved.born])) { CUR = i; show(saved); }
+    drawFamily();
   }
   const get = u => fetch(u).then(r => { if (!r.ok) throw new Error(u); return r.json(); });
   Promise.all([get(BASE + "/data/names.json"), get(BASE + "/data/readings/cities.json"), get(BASE + "/data/readings/words.json")])

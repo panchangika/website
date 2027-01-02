@@ -124,3 +124,15 @@ html:not([lang=en]) #rd-panel .rd-comingsoon h2{font-family:inherit;font-weight:
 .rd-area summary .rd-badge{background:#fffdf8;border:1px solid #e2cfa6}
 .rd-abody{border-top-color:#d8bf8d}
 .rd-area .rd-tip{background:rgba(255,253,248,.75)}
+
+/* 1 Jan 2027: the name box looks like the date, time and town boxes */
+.sb-form input#rd-name{font:inherit;font-weight:400;padding:10px 12px;border:1px solid #d9c29a;border-radius:10px;background:#FBF5EA;color:#2b1a10;width:100%;box-sizing:border-box;min-height:44px}
+/* family pills, save-as box, quick strip, links */
+.rd-family{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.rd-family button{min-height:44px;padding:0 18px;border:1px solid #d9c29a;border-radius:999px;background:#FFFDF8;color:#6B1E2E;font:600 15px/1.2 var(--body,system-ui);cursor:pointer;max-width:100%;overflow-wrap:anywhere}
+.rd-family button[aria-pressed=true]{background:#6B1E2E;color:#FFF4E2;border-color:#6B1E2E}
+.rd-next{display:inline-block;margin:6px 0 0;padding:6px 12px;border:1px solid #EFDDBF;border-radius:10px;background:#FBF3E4;color:#3B2A26;font-size:14px;line-height:1.45}
+.rd-next b{color:#6B1E2E}
+.rd-go2{display:inline-flex;align-items:center;min-height:44px;color:#6B1E2E;font-weight:600}
+.rd-follow{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 0}
+.v2p .v2-page .rd-follow a.v2-btn.solid{color:#FBF5EA}
